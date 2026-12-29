@@ -30,6 +30,7 @@ def module_of(path: str) -> str:
     normalized = path.replace("\\", "/")
     if normalized.startswith("src/"):
         normalized = normalized[4:]
+    is_python = normalized.endswith(".py")
     is_declaration = (
         normalized.endswith(".d.ts")
         or normalized.endswith(".d.mts")
@@ -41,9 +42,9 @@ def module_of(path: str) -> str:
     elif normalized.endswith((".mjs", ".cjs", ".jsx", ".tsx")):
         tag = normalized[normalized.rfind(".") :]
     normalized = SOURCE_EXT_RE.sub("", normalized) + tag
-    if normalized.endswith("/__init__"):
+    if is_python and normalized.endswith("/__init__"):
         normalized = normalized[: -len("/__init__")]
-    elif normalized.endswith("/index"):
+    elif not is_python and normalized.endswith("/index"):
         normalized = normalized[: -len("/index")]
     return normalized.replace("/", ".")
 
