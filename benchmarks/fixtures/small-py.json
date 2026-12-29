@@ -1,0 +1,10 @@
+{
+  "id": "small-py",
+  "repo": "pallets/itsdangerous",
+  "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "sha256": "4bb4319c82ed401baa6fa4e795ee2221dedaeeeffbfe2ca8397048120bcb43f2",
+  "license": "BSD-3-Clause",
+  "language": "Python",
+  "extensions": [".py"],
+  "gold_file": "small-py.jsonl"
+}

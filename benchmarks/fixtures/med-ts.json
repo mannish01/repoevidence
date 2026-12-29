@@ -1,0 +1,10 @@
+{
+  "id": "med-ts",
+  "repo": "fastify/fastify",
+  "commit": "683453c4734ec0e15e11de66d1ce659a232a9776",
+  "sha256": "5e3a23645ae33e1741b620fbdc818c31257736d8bf2faf8e3ca1ac27f82f5d64",
+  "license": "MIT",
+  "language": "JavaScript + TypeScript declarations",
+  "extensions": [".ts", ".js"],
+  "gold_file": "med-ts.jsonl"
+}

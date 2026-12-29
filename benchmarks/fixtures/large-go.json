@@ -1,0 +1,10 @@
+{
+  "id": "large-go",
+  "repo": "cli/cli",
+  "commit": "0c8853fe5d5b5ec65e967daaf026b1f8ea130771",
+  "sha256": "67895ecb9f4f95f26de3572ec00aad87059a29360dc904b680e667d7337460e5",
+  "license": "MIT",
+  "language": "Go",
+  "extensions": [".go"],
+  "gold_file": "large-go.jsonl"
+}

@@ -1,0 +1,3597 @@
+{
+  "meta": {
+    "generated_at": "2026-12-29T08:03:08.609447+00:00",
+    "tool_version": "0.0.0",
+    "python": "3.12.13",
+    "platform": "Linux-7.3.10-arch1-1-x86_64-with-glibc2.44",
+    "suite": "full",
+    "query_count": 30,
+    "baselines": [
+      "bm25_only",
+      "lexical_graph",
+      "slice1_py",
+      "dense_only",
+      "hybrid_rrf",
+      "hybrid_rerank"
+    ],
+    "elapsed_s": 86.39,
+    "note": "CPU-only baseline and engine comparisons; exact tiktoken o200k_base counts. slice1_py applies to Python fixtures only."
+  },
+  "fixtures": [
+    {
+      "id": "large-go",
+      "repo": "cli/cli",
+      "commit": "0c8853fe5d5b5ec65e967daaf026b1f8ea130771",
+      "sha256": "67895ecb9f4f95f26de3572ec00aad87059a29360dc904b680e667d7337460e5",
+      "language": "Go",
+      "license": "MIT",
+      "extracted_root": "/home/manish/.cache/repoevidence/fixtures/large-go/0c8853fe5d5b5ec65e967daaf026b1f8ea130771"
+    },
+    {
+      "id": "med-ts",
+      "repo": "fastify/fastify",
+      "commit": "683453c4734ec0e15e11de66d1ce659a232a9776",
+      "sha256": "5e3a23645ae33e1741b620fbdc818c31257736d8bf2faf8e3ca1ac27f82f5d64",
+      "language": "JavaScript + TypeScript declarations",
+      "license": "MIT",
+      "extracted_root": "/home/manish/.cache/repoevidence/fixtures/med-ts/683453c4734ec0e15e11de66d1ce659a232a9776"
+    },
+    {
+      "id": "small-py",
+      "repo": "pallets/itsdangerous",
+      "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "sha256": "4bb4319c82ed401baa6fa4e795ee2221dedaeeeffbfe2ca8397048120bcb43f2",
+      "language": "Python",
+      "license": "BSD-3-Clause",
+      "extracted_root": "/home/manish/.cache/repoevidence/fixtures/small-py/672971d66a2ef9f85151e53283113f33d642dabd"
+    }
+  ],
+  "aggregates": {
+    "bm25_only": {
+      "overall": {
+        "n": 30,
+        "recall@5": 0.2333,
+        "recall@10": 0.3167,
+        "recall@10_ci95": [
+          0.1833,
+          0.4833
+        ],
+        "mrr@10": 0.1414,
+        "tokens_used_mean": 1164.3,
+        "evidence_validity": 1.0,
+        "distractor_rate": 0.0268,
+        "latency_ms_p50": 12.1,
+        "latency_ms_p95": 48.42
+      },
+      "by_type": {
+        "adversarial": {
+          "n": 3,
+          "recall@5": 0.3333,
+          "recall@10": 0.6667,
+          "recall@10_ci95": [
+            0.0,
+            1.0
+          ],
+          "mrr@10": 0.1587,
+          "tokens_used_mean": 1135.7,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0,
+          "latency_ms_p50": 10.56,
+          "latency_ms_p95": 34.82
+        },
+        "conceptual": {
+          "n": 4,
+          "recall@5": 0.25,
+          "recall@10": 0.375,
+          "recall@10_ci95": [
+            0.0,
+            0.75
+          ],
+          "mrr@10": 0.3,
+          "tokens_used_mean": 1162.5,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0357,
+          "latency_ms_p50": 7.58,
+          "latency_ms_p95": 31.7
+        },
+        "cross_file": {
+          "n": 7,
+          "recall@5": 0.2143,
+          "recall@10": 0.2143,
+          "recall@10_ci95": [
+            0.0,
+            0.5
+          ],
+          "mrr@10": 0.2143,
+          "tokens_used_mean": 1161.3,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0357,
+          "latency_ms_p50": 13.42,
+          "latency_ms_p95": 48.42
+        },
+        "exact_symbol": {
+          "n": 13,
+          "recall@5": 0.2308,
+          "recall@10": 0.3077,
+          "recall@10_ci95": [
+            0.0769,
+            0.5385
+          ],
+          "mrr@10": 0.0667,
+          "tokens_used_mean": 1176.2,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0316,
+          "latency_ms_p50": 13.14,
+          "latency_ms_p95": 738.27
+        },
+        "impact": {
+          "n": 3,
+          "recall@5": 0.1667,
+          "recall@10": 0.1667,
+          "recall@10_ci95": [
+            0.0,
+            0.5
+          ],
+          "mrr@10": 0.0667,
+          "tokens_used_mean": 1151.0,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0,
+          "latency_ms_p50": 12.1,
+          "latency_ms_p95": 26.4
+        }
+      }
+    },
+    "lexical_graph": {
+      "overall": {
+        "n": 30,
+        "recall@5": 0.2333,
+        "recall@10": 0.3,
+        "recall@10_ci95": [
+          0.1667,
+          0.45
+        ],
+        "mrr@10": 0.1414,
+        "tokens_used_mean": 1169.2,
+        "evidence_validity": 1.0,
+        "distractor_rate": 0.0268,
+        "latency_ms_p50": 44.91,
+        "latency_ms_p95": 348.58
+      },
+      "by_type": {
+        "adversarial": {
+          "n": 3,
+          "recall@5": 0.3333,
+          "recall@10": 0.6667,
+          "recall@10_ci95": [
+            0.0,
+            1.0
+          ],
+          "mrr@10": 0.1587,
+          "tokens_used_mean": 1135.7,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0,
+          "latency_ms_p50": 19.9,
+          "latency_ms_p95": 99.14
+        },
+        "conceptual": {
+          "n": 4,
+          "recall@5": 0.25,
+          "recall@10": 0.25,
+          "recall@10_ci95": [
+            0.0,
+            0.5
+          ],
+          "mrr@10": 0.3,
+          "tokens_used_mean": 1180.5,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0357,
+          "latency_ms_p50": 96.67,
+          "latency_ms_p95": 738.93
+        },
+        "cross_file": {
+          "n": 7,
+          "recall@5": 0.2143,
+          "recall@10": 0.2143,
+          "recall@10_ci95": [
+            0.0,
+            0.5
+          ],
+          "mrr@10": 0.2143,
+          "tokens_used_mean": 1160.9,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0357,
+          "latency_ms_p50": 44.91,
+          "latency_ms_p95": 348.58
+        },
+        "exact_symbol": {
+          "n": 13,
+          "recall@5": 0.2308,
+          "recall@10": 0.3077,
+          "recall@10_ci95": [
+            0.0769,
+            0.5385
+          ],
+          "mrr@10": 0.0667,
+          "tokens_used_mean": 1176.2,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0316,
+          "latency_ms_p50": 59.76,
+          "latency_ms_p95": 251.12
+        },
+        "impact": {
+          "n": 3,
+          "recall@5": 0.1667,
+          "recall@10": 0.1667,
+          "recall@10_ci95": [
+            0.0,
+            0.5
+          ],
+          "mrr@10": 0.0667,
+          "tokens_used_mean": 1177.3,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0,
+          "latency_ms_p50": 22.62,
+          "latency_ms_p95": 170.67
+        }
+      }
+    },
+    "slice1_py": {
+      "overall": {
+        "n": 10,
+        "recall@5": 0.8,
+        "recall@10": 0.85,
+        "recall@10_ci95": [
+          0.65,
+          1.0
+        ],
+        "mrr@10": 0.8,
+        "tokens_used_mean": 1105.6,
+        "evidence_validity": 1.0,
+        "distractor_rate": 0.02,
+        "latency_ms_p50": 13.33,
+        "latency_ms_p95": 14.83
+      },
+      "by_type": {
+        "adversarial": {
+          "n": 1,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@10_ci95": [
+            1.0,
+            1.0
+          ],
+          "mrr@10": 1.0,
+          "tokens_used_mean": 1194.0,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0,
+          "latency_ms_p50": 14.83,
+          "latency_ms_p95": 14.83
+        },
+        "conceptual": {
+          "n": 2,
+          "recall@5": 0.25,
+          "recall@10": 0.5,
+          "recall@10_ci95": [
+            0.0,
+            1.0
+          ],
+          "mrr@10": 0.5,
+          "tokens_used_mean": 1119.0,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0,
+          "latency_ms_p50": 13.17,
+          "latency_ms_p95": 13.17
+        },
+        "cross_file": {
+          "n": 2,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@10_ci95": [
+            1.0,
+            1.0
+          ],
+          "mrr@10": 1.0,
+          "tokens_used_mean": 1086.0,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0,
+          "latency_ms_p50": 14.4,
+          "latency_ms_p95": 14.4
+        },
+        "exact_symbol": {
+          "n": 4,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@10_ci95": [
+            1.0,
+            1.0
+          ],
+          "mrr@10": 0.875,
+          "tokens_used_mean": 1090.2,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.05,
+          "latency_ms_p50": 13.33,
+          "latency_ms_p95": 14.09
+        },
+        "impact": {
+          "n": 1,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "recall@10_ci95": [
+            0.5,
+            0.5
+          ],
+          "mrr@10": 0.5,
+          "tokens_used_mean": 1091.0,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0,
+          "latency_ms_p50": 11.7,
+          "latency_ms_p95": 11.7
+        }
+      }
+    },
+    "dense_only": {
+      "overall": {
+        "n": 30,
+        "recall@5": 0.4,
+        "recall@10": 0.45,
+        "recall@10_ci95": [
+          0.2833,
+          0.6
+        ],
+        "mrr@10": 0.3793,
+        "tokens_used_mean": 1151.9,
+        "evidence_validity": 1.0,
+        "distractor_rate": 0.0207,
+        "latency_ms_p50": 358.95,
+        "latency_ms_p95": 900.36
+      },
+      "by_type": {
+        "adversarial": {
+          "n": 3,
+          "recall@5": 0.3333,
+          "recall@10": 0.3333,
+          "recall@10_ci95": [
+            0.0,
+            1.0
+          ],
+          "mrr@10": 0.3333,
+          "tokens_used_mean": 1158.7,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0,
+          "latency_ms_p50": 352.47,
+          "latency_ms_p95": 792.81
+        },
+        "conceptual": {
+          "n": 4,
+          "recall@5": 0.375,
+          "recall@10": 0.5,
+          "recall@10_ci95": [
+            0.125,
+            0.875
+          ],
+          "mrr@10": 0.5417,
+          "tokens_used_mean": 1178.0,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0417,
+          "latency_ms_p50": 341.96,
+          "latency_ms_p95": 780.64
+        },
+        "cross_file": {
+          "n": 7,
+          "recall@5": 0.2857,
+          "recall@10": 0.4286,
+          "recall@10_ci95": [
+            0.1429,
+            0.7857
+          ],
+          "mrr@10": 0.3302,
+          "tokens_used_mean": 1164.1,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0,
+          "latency_ms_p50": 346.77,
+          "latency_ms_p95": 845.66
+        },
+        "exact_symbol": {
+          "n": 13,
+          "recall@5": 0.5385,
+          "recall@10": 0.5385,
+          "recall@10_ci95": [
+            0.3077,
+            0.8462
+          ],
+          "mrr@10": 0.3769,
+          "tokens_used_mean": 1151.4,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0349,
+          "latency_ms_p50": 368.23,
+          "latency_ms_p95": 1251.12
+        },
+        "impact": {
+          "n": 3,
+          "recall@5": 0.1667,
+          "recall@10": 0.1667,
+          "recall@10_ci95": [
+            0.0,
+            0.5
+          ],
+          "mrr@10": 0.3333,
+          "tokens_used_mean": 1084.3,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0,
+          "latency_ms_p50": 358.95,
+          "latency_ms_p95": 815.92
+        }
+      }
+    },
+    "hybrid_rrf": {
+      "overall": {
+        "n": 30,
+        "recall@5": 0.4833,
+        "recall@10": 0.4833,
+        "recall@10_ci95": [
+          0.3333,
+          0.6333
+        ],
+        "mrr@10": 0.3872,
+        "tokens_used_mean": 1153.2,
+        "evidence_validity": 1.0,
+        "distractor_rate": 0.0168,
+        "latency_ms_p50": 373.34,
+        "latency_ms_p95": 861.8
+      },
+      "by_type": {
+        "adversarial": {
+          "n": 3,
+          "recall@5": 0.6667,
+          "recall@10": 0.6667,
+          "recall@10_ci95": [
+            0.0,
+            1.0
+          ],
+          "mrr@10": 0.6667,
+          "tokens_used_mean": 1184.0,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0,
+          "latency_ms_p50": 353.47,
+          "latency_ms_p95": 782.47
+        },
+        "conceptual": {
+          "n": 4,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "recall@10_ci95": [
+            0.125,
+            0.875
+          ],
+          "mrr@10": 0.5833,
+          "tokens_used_mean": 1121.2,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0417,
+          "latency_ms_p50": 375.81,
+          "latency_ms_p95": 784.73
+        },
+        "cross_file": {
+          "n": 7,
+          "recall@5": 0.5714,
+          "recall@10": 0.5714,
+          "recall@10_ci95": [
+            0.2857,
+            0.8571
+          ],
+          "mrr@10": 0.3857,
+          "tokens_used_mean": 1154.4,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0,
+          "latency_ms_p50": 354.02,
+          "latency_ms_p95": 826.7
+        },
+        "exact_symbol": {
+          "n": 13,
+          "recall@5": 0.4615,
+          "recall@10": 0.4615,
+          "recall@10_ci95": [
+            0.2308,
+            0.7692
+          ],
+          "mrr@10": 0.3141,
+          "tokens_used_mean": 1157.7,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0259,
+          "latency_ms_p50": 375.75,
+          "latency_ms_p95": 906.12
+        },
+        "impact": {
+          "n": 3,
+          "recall@5": 0.1667,
+          "recall@10": 0.1667,
+          "recall@10_ci95": [
+            0.0,
+            0.5
+          ],
+          "mrr@10": 0.1667,
+          "tokens_used_mean": 1142.7,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0,
+          "latency_ms_p50": 369.19,
+          "latency_ms_p95": 788.51
+        }
+      }
+    },
+    "hybrid_rerank": {
+      "overall": {
+        "n": 30,
+        "recall@5": 0.4167,
+        "recall@10": 0.4833,
+        "recall@10_ci95": [
+          0.35,
+          0.6333
+        ],
+        "mrr@10": 0.3395,
+        "tokens_used_mean": 1162.6,
+        "evidence_validity": 1.0,
+        "distractor_rate": 0.0265,
+        "latency_ms_p50": 1544.58,
+        "latency_ms_p95": 2198.93
+      },
+      "by_type": {
+        "adversarial": {
+          "n": 3,
+          "recall@5": 0.6667,
+          "recall@10": 0.6667,
+          "recall@10_ci95": [
+            0.0,
+            1.0
+          ],
+          "mrr@10": 0.4444,
+          "tokens_used_mean": 1172.3,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0417,
+          "latency_ms_p50": 1289.66,
+          "latency_ms_p95": 1843.79
+        },
+        "conceptual": {
+          "n": 4,
+          "recall@5": 0.5,
+          "recall@10": 0.5,
+          "recall@10_ci95": [
+            0.125,
+            0.875
+          ],
+          "mrr@10": 0.4583,
+          "tokens_used_mean": 1175.8,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.1042,
+          "latency_ms_p50": 1588.21,
+          "latency_ms_p95": 2032.36
+        },
+        "cross_file": {
+          "n": 7,
+          "recall@5": 0.4286,
+          "recall@10": 0.5,
+          "recall@10_ci95": [
+            0.2143,
+            0.7857
+          ],
+          "mrr@10": 0.494,
+          "tokens_used_mean": 1165.1,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0,
+          "latency_ms_p50": 1466.8,
+          "latency_ms_p95": 2198.93
+        },
+        "exact_symbol": {
+          "n": 13,
+          "recall@5": 0.3846,
+          "recall@10": 0.4615,
+          "recall@10_ci95": [
+            0.2308,
+            0.7692
+          ],
+          "mrr@10": 0.2436,
+          "tokens_used_mean": 1152.4,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0195,
+          "latency_ms_p50": 1544.58,
+          "latency_ms_p95": 2254.67
+        },
+        "impact": {
+          "n": 3,
+          "recall@5": 0.1667,
+          "recall@10": 0.3333,
+          "recall@10_ci95": [
+            0.0,
+            0.5
+          ],
+          "mrr@10": 0.131,
+          "tokens_used_mean": 1173.3,
+          "evidence_validity": 1.0,
+          "distractor_rate": 0.0,
+          "latency_ms_p50": 1568.34,
+          "latency_ms_p95": 1963.69
+        }
+      }
+    }
+  },
+  "per_query": [
+    {
+      "query_id": "go-01",
+      "query_type": "exact_symbol",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1173,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 738.27,
+      "returned_paths": [
+        "pkg/cmd/pr/checkout/checkout.go",
+        "pkg/cmd/discussion/client/client.go",
+        "git/client_test.go",
+        "git/test_test.go"
+      ]
+    },
+    {
+      "query_id": "go-02",
+      "query_type": "exact_symbol",
+      "baseline": "bm25_only",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.25,
+      "tokens_used": 1173,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 29.04,
+      "returned_paths": [
+        "git/client_test.go",
+        "git/client.go",
+        "pkg/cmd/auth/shared/git_credential.go"
+      ]
+    },
+    {
+      "query_id": "go-03",
+      "query_type": "cross_file",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1158,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 28.52,
+      "returned_paths": [
+        "api/request_test.go",
+        "pkg/cmd/browse/browse_test.go",
+        "pkg/cmd/issue/artifact/client/client.go",
+        "pkg/cmd/event/client/client.go",
+        "internal/codespaces/api/api.go"
+      ]
+    },
+    {
+      "query_id": "go-04",
+      "query_type": "cross_file",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1152,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 48.42,
+      "returned_paths": [
+        "api/client.go",
+        "pkg/cmd/gist/create/create_test.go",
+        "pkg/cmd/repo/delete/http_test.go",
+        "pkg/cmd/auth/refresh/refresh.go",
+        "pkg/cmd/gpg-key/list/http.go"
+      ]
+    },
+    {
+      "query_id": "go-05",
+      "query_type": "exact_symbol",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1197,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 29.27,
+      "returned_paths": [
+        "pkg/cmdutil/telemetry_test.go",
+        "pkg/cmdutil/repo_override_test.go",
+        "pkg/cmd/issue/comment/comment_test.go",
+        "internal/attachments/flags_test.go",
+        "pkg/cmdutil/telemetry.go"
+      ]
+    },
+    {
+      "query_id": "go-06",
+      "query_type": "conceptual",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1116,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 31.7,
+      "returned_paths": [
+        "git/client.go",
+        "git/client_test.go",
+        "pkg/cmd/repo/sync/git.go",
+        "pkg/cmd/repo/sync/sync.go"
+      ]
+    },
+    {
+      "query_id": "go-07",
+      "query_type": "cross_file",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1158,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 28.4,
+      "returned_paths": [
+        "git/client_test.go",
+        "pkg/cmd/auth/setupgit/setupgit.go",
+        "pkg/cmd/pr/checkout/checkout.go",
+        "git/client.go",
+        "internal/config/refreshable.go"
+      ]
+    },
+    {
+      "query_id": "go-08",
+      "query_type": "impact",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1112,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 26.4,
+      "returned_paths": [
+        "git/client_test.go",
+        "git/client.go",
+        "pkg/cmd/pr/shared/find_refs_resolution.go"
+      ]
+    },
+    {
+      "query_id": "go-09",
+      "query_type": "exact_symbol",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1179,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 28.86,
+      "returned_paths": [
+        "git/client_test.go",
+        ".github/skills/cli-exercise/tool/internal/evidence/session_media_test.go",
+        "pkg/search/result.go"
+      ]
+    },
+    {
+      "query_id": "go-10",
+      "query_type": "adversarial",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.14285714285714285,
+      "tokens_used": 1172,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 34.82,
+      "returned_paths": [
+        "pkg/cmd/root/alias.go",
+        "internal/codespaces/ssh.go",
+        "pkg/cmd/completion/completion.go",
+        "git/command_test.go",
+        "pkg/cmd/auth/logout/logout_test.go",
+        "pkg/cmd/extension/manager.go",
+        "git/command.go",
+        "internal/run/stub.go",
+        "pkg/cmd/copilot/copilot.go"
+      ]
+    },
+    {
+      "query_id": "go-01",
+      "query_type": "exact_symbol",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1173,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 251.12,
+      "returned_paths": [
+        "pkg/cmd/pr/checkout/checkout.go",
+        "pkg/cmd/discussion/client/client.go",
+        "git/client_test.go",
+        "git/test_test.go"
+      ]
+    },
+    {
+      "query_id": "go-02",
+      "query_type": "exact_symbol",
+      "baseline": "lexical_graph",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.25,
+      "tokens_used": 1173,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 174.42,
+      "returned_paths": [
+        "git/client_test.go",
+        "git/client.go",
+        "pkg/cmd/auth/shared/git_credential.go"
+      ]
+    },
+    {
+      "query_id": "go-03",
+      "query_type": "cross_file",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1158,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 255.85,
+      "returned_paths": [
+        "api/request_test.go",
+        "pkg/cmd/browse/browse_test.go",
+        "pkg/cmd/issue/artifact/client/client.go",
+        "pkg/cmd/event/client/client.go",
+        "internal/codespaces/api/api.go"
+      ]
+    },
+    {
+      "query_id": "go-04",
+      "query_type": "cross_file",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1152,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 348.58,
+      "returned_paths": [
+        "api/client.go",
+        "pkg/cmd/gist/create/create_test.go",
+        "pkg/cmd/repo/delete/http_test.go",
+        "pkg/cmd/auth/refresh/refresh.go",
+        "pkg/cmd/gpg-key/list/http.go"
+      ]
+    },
+    {
+      "query_id": "go-05",
+      "query_type": "exact_symbol",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1197,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 74.64,
+      "returned_paths": [
+        "pkg/cmdutil/telemetry_test.go",
+        "pkg/cmdutil/repo_override_test.go",
+        "pkg/cmd/issue/comment/comment_test.go",
+        "internal/attachments/flags_test.go",
+        "pkg/cmdutil/telemetry.go"
+      ]
+    },
+    {
+      "query_id": "go-06",
+      "query_type": "conceptual",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1192,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 738.93,
+      "returned_paths": [
+        "git/client.go",
+        "git/client_test.go",
+        "pkg/cmd/repo/sync/git.go",
+        "pkg/cmd/repo/sync/sync.go",
+        "pkg/cmd/api/api_test.go"
+      ]
+    },
+    {
+      "query_id": "go-07",
+      "query_type": "cross_file",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1158,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 67.11,
+      "returned_paths": [
+        "git/client_test.go",
+        "pkg/cmd/auth/setupgit/setupgit.go",
+        "pkg/cmd/pr/checkout/checkout.go",
+        "git/client.go",
+        "internal/config/refreshable.go"
+      ]
+    },
+    {
+      "query_id": "go-08",
+      "query_type": "impact",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1191,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 170.67,
+      "returned_paths": [
+        "git/client_test.go",
+        "git/client.go",
+        "pkg/cmd/pr/shared/find_refs_resolution.go",
+        "pkg/cmd/repo/sync/git.go"
+      ]
+    },
+    {
+      "query_id": "go-09",
+      "query_type": "exact_symbol",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1179,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 76.12,
+      "returned_paths": [
+        "git/client_test.go",
+        ".github/skills/cli-exercise/tool/internal/evidence/session_media_test.go",
+        "pkg/search/result.go"
+      ]
+    },
+    {
+      "query_id": "go-10",
+      "query_type": "adversarial",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.14285714285714285,
+      "tokens_used": 1172,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 99.14,
+      "returned_paths": [
+        "pkg/cmd/root/alias.go",
+        "internal/codespaces/ssh.go",
+        "pkg/cmd/completion/completion.go",
+        "git/command_test.go",
+        "pkg/cmd/auth/logout/logout_test.go",
+        "pkg/cmd/extension/manager.go",
+        "git/command.go",
+        "internal/run/stub.go",
+        "pkg/cmd/copilot/copilot.go"
+      ]
+    },
+    {
+      "query_id": "go-01",
+      "query_type": "exact_symbol",
+      "baseline": "dense_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1196,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1251.12,
+      "returned_paths": [
+        "pkg/cmd/repo/setdefault/setdefault_test.go",
+        "pkg/cmd/repo/create/create.go",
+        "pkg/cmd/pr/checkout/checkout_test.go",
+        "pkg/cmd/pr/shared/worktree_test.go",
+        "pkg/cmd/pr/status/status_test.go",
+        "pkg/cmd/pr/create/create.go",
+        "pkg/cmd/gist/clone/clone.go",
+        "pkg/cmd/auth/logout/logout_test.go"
+      ]
+    },
+    {
+      "query_id": "go-02",
+      "query_type": "exact_symbol",
+      "baseline": "dense_only",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.5,
+      "tokens_used": 1151,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 798.11,
+      "returned_paths": [
+        "git/client_test.go",
+        "git/client.go"
+      ]
+    },
+    {
+      "query_id": "go-03",
+      "query_type": "cross_file",
+      "baseline": "dense_only",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 0.2,
+      "tokens_used": 1074,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 845.66,
+      "returned_paths": [
+        "script/ghmock/scaffold.go",
+        "script/ghmock/request.go",
+        "pkg/cmd/api/http_test.go",
+        "api/client.go",
+        "pkg/cmd/api/http.go"
+      ]
+    },
+    {
+      "query_id": "go-04",
+      "query_type": "cross_file",
+      "baseline": "dense_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1190,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 829.12,
+      "returned_paths": [
+        "api/client_test.go",
+        "pkg/cmd/ssh-key/delete/delete_test.go",
+        "pkg/cmd/auth/shared/oauth_scopes_test.go",
+        "pkg/cmd/ssh-key/add/add_test.go",
+        "pkg/cmd/repo/view/http.go",
+        "pkg/cmd/ssh-key/shared/user_keys_test.go",
+        "pkg/cmd/ssh-key/shared/user_keys.go"
+      ]
+    },
+    {
+      "query_id": "go-05",
+      "query_type": "exact_symbol",
+      "baseline": "dense_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1167,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 900.36,
+      "returned_paths": [
+        "pkg/cmd/root/alias.go",
+        "pkg/cmd/search/prs/prs.go",
+        "pkg/cmd/pr/create/create.go",
+        "pkg/cmd/repo/create/create_test.go",
+        "pkg/cmd/extension/command.go",
+        "pkg/cmd/root/official_extension_stub.go",
+        ".github/codeql/queries/examples/UnsanitizedResponseToTerminalGood.go"
+      ]
+    },
+    {
+      "query_id": "go-06",
+      "query_type": "conceptual",
+      "baseline": "dense_only",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1160,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 780.64,
+      "returned_paths": [
+        "git/client.go",
+        "pkg/cmd/pr/shared/worktree_test.go",
+        "git/client_test.go",
+        "pkg/cmd/pr/merge/merge.go",
+        "pkg/cmd/pr/checkout/checkout.go",
+        "pkg/cmd/pr/shared/worktree.go"
+      ]
+    },
+    {
+      "query_id": "go-07",
+      "query_type": "cross_file",
+      "baseline": "dense_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1164,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 791.81,
+      "returned_paths": [
+        "pkg/cmd/pr/checkout/checkout.go",
+        "git/client.go",
+        "git/client_test.go",
+        "pkg/cmd/auth/shared/gitcredentials/updater.go",
+        "pkg/cmd/auth/gitcredential/helper.go",
+        "pkg/cmd/attestation/trustedroot/trustedroot.go"
+      ]
+    },
+    {
+      "query_id": "go-08",
+      "query_type": "impact",
+      "baseline": "dense_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1199,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 815.92,
+      "returned_paths": [
+        "git/test_test.go",
+        "script/ghmock/gitfixture.go",
+        "pkg/cmd/pr/shared/find_refs_resolution.go",
+        "pkg/cmd/release/create/create.go",
+        "git/client.go",
+        "pkg/cmd/repo/create/create.go"
+      ]
+    },
+    {
+      "query_id": "go-09",
+      "query_type": "exact_symbol",
+      "baseline": "dense_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1176,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 821.77,
+      "returned_paths": [
+        "git/client_test.go",
+        "pkg/cmd/pr/checks/checks_test.go",
+        "internal/codespaces/api/api.go",
+        "pkg/cmd/skills/publish/publish.go"
+      ]
+    },
+    {
+      "query_id": "go-10",
+      "query_type": "adversarial",
+      "baseline": "dense_only",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1187,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 792.81,
+      "returned_paths": [
+        "git/command.go",
+        "pkg/cmd/auth/gitcredential/helper.go",
+        "pkg/cmd/root/alias.go",
+        "git/test_test.go",
+        "pkg/cmd/auth/shared/gitcredentials/helper_config.go",
+        "pkg/cmd/auth/shared/gitcredentials/helper_config_test.go",
+        "script/build.go",
+        "git/client.go"
+      ]
+    },
+    {
+      "query_id": "go-01",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1197,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 861.8,
+      "returned_paths": [
+        "pkg/cmd/gist/clone/clone.go",
+        "git/client_test.go",
+        "pkg/cmd/pr/checkout/checkout.go",
+        "git/test_test.go",
+        "pkg/cmd/auth/shared/gitcredentials/updater_test.go",
+        "pkg/cmd/issue/develop/develop.go"
+      ]
+    },
+    {
+      "query_id": "go-02",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.25,
+      "tokens_used": 1194,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 906.12,
+      "returned_paths": [
+        "git/client_test.go",
+        "git/client.go",
+        "pkg/cmd/auth/login/login.go",
+        "internal/run/stub.go"
+      ]
+    },
+    {
+      "query_id": "go-03",
+      "query_type": "cross_file",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1156,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 806.55,
+      "returned_paths": [
+        "pkg/cmd/browse/browse_test.go",
+        "script/ghmock/scaffold.go",
+        "api/request_test.go",
+        "script/ghmock/request.go",
+        "pkg/cmd/api/http_test.go",
+        "pkg/cmd/issue/artifact/client/client.go"
+      ]
+    },
+    {
+      "query_id": "go-04",
+      "query_type": "cross_file",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 0.2,
+      "tokens_used": 1200,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 780.94,
+      "returned_paths": [
+        "pkg/cmd/gpg-key/add/http.go",
+        "api/client.go",
+        "api/client_test.go",
+        "api/request_test.go",
+        "pkg/cmd/auth/shared/login_flow.go",
+        "pkg/cmd/gpg-key/list/http.go"
+      ]
+    },
+    {
+      "query_id": "go-05",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1173,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 769.8,
+      "returned_paths": [
+        "pkg/cmd/version/version.go",
+        "pkg/cmdutil/telemetry_test.go",
+        "pkg/cmdutil/repo_override.go",
+        "pkg/cmd/repo/gitignore/gitignore.go",
+        "pkg/cmd/label/label.go",
+        "pkg/cmd/alias/imports/import_test.go",
+        ".github/codeql/queries/examples/UnsanitizedResponseToTerminalGood.go"
+      ]
+    },
+    {
+      "query_id": "go-06",
+      "query_type": "conceptual",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1104,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 784.73,
+      "returned_paths": [
+        "git/client.go",
+        "git/client_test.go",
+        "pkg/cmd/pr/merge/merge.go",
+        "pkg/cmd/repo/sync/sync.go"
+      ]
+    },
+    {
+      "query_id": "go-07",
+      "query_type": "cross_file",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.25,
+      "tokens_used": 1163,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 826.7,
+      "returned_paths": [
+        "git/client_test.go",
+        "pkg/cmd/pr/checkout/checkout.go",
+        "git/client.go",
+        "pkg/cmd/auth/logout/logout_test.go",
+        "pkg/cmd/auth/shared/gitcredentials/updater.go"
+      ]
+    },
+    {
+      "query_id": "go-08",
+      "query_type": "impact",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1181,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 788.51,
+      "returned_paths": [
+        "git/client.go",
+        "pkg/cmd/release/create/create.go",
+        "git/client_test.go",
+        "pkg/cmd/pr/shared/find_refs_resolution_test.go",
+        "git/test_test.go"
+      ]
+    },
+    {
+      "query_id": "go-09",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1189,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 773.99,
+      "returned_paths": [
+        "git/client_test.go",
+        "internal/skills/discovery/discovery.go",
+        ".github/skills/cli-exercise/tool/internal/evidence/session_media_test.go",
+        "pkg/cmd/pr/checks/checks_test.go"
+      ]
+    },
+    {
+      "query_id": "go-10",
+      "query_type": "adversarial",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1200,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 782.47,
+      "returned_paths": [
+        "git/command.go",
+        "git/client.go",
+        "git/test_test.go",
+        "pkg/cmd/completion/completion.go",
+        "pkg/cmd/auth/logout/logout_test.go",
+        "pkg/cmd/extension/manager.go",
+        "pkg/cmd/root/extension.go",
+        "internal/run/stub.go",
+        ".github/skills/cli-exercise/tool/internal/terminal/adapter_test.go",
+        "pkg/ssh/ssh_keys.go",
+        "script/build.go"
+      ]
+    },
+    {
+      "query_id": "go-01",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1197,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1943.93,
+      "returned_paths": [
+        "git/client_test.go",
+        "pkg/cmd/issue/develop/develop.go",
+        "pkg/cmd/pr/checkout/checkout.go",
+        "pkg/cmd/pr/create/create.go",
+        "git/test_test.go"
+      ]
+    },
+    {
+      "query_id": "go-02",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.25,
+      "tokens_used": 1137,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 2254.67,
+      "returned_paths": [
+        "git/client_test.go",
+        "git/client.go"
+      ]
+    },
+    {
+      "query_id": "go-03",
+      "query_type": "cross_file",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1092,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1941.01,
+      "returned_paths": [
+        "api/client.go",
+        "pkg/cmd/api/api_test.go",
+        "api/request_test.go",
+        "script/ghmock/scaffold.go"
+      ]
+    },
+    {
+      "query_id": "go-04",
+      "query_type": "cross_file",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 0.3333333333333333,
+      "tokens_used": 1146,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 2170.23,
+      "returned_paths": [
+        "api/client_test.go",
+        "api/client.go",
+        "pkg/cmd/pr/shared/params.go"
+      ]
+    },
+    {
+      "query_id": "go-05",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1179,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 2043.35,
+      "returned_paths": [
+        "pkg/cmd/version/version.go",
+        "pkg/cmd/issue/comment/comment_test.go",
+        "pkg/cmd/repo/create/create_test.go",
+        "pkg/cmd/root/official_extension_stub.go",
+        "pkg/cmd/alias/imports/import_test.go",
+        "pkg/cmd/extension/command_test.go",
+        "pkg/cmd/codespace/root.go"
+      ]
+    },
+    {
+      "query_id": "go-06",
+      "query_type": "conceptual",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1144,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 2032.36,
+      "returned_paths": [
+        "git/client.go",
+        "git/client_test.go",
+        "pkg/cmd/repo/sync/git.go",
+        "pkg/cmd/pr/shared/worktree_test.go"
+      ]
+    },
+    {
+      "query_id": "go-07",
+      "query_type": "cross_file",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1176,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 2198.93,
+      "returned_paths": [
+        "git/client_test.go",
+        "pkg/cmd/pr/checkout/checkout.go",
+        "git/client.go"
+      ]
+    },
+    {
+      "query_id": "go-08",
+      "query_type": "impact",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1193,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1963.69,
+      "returned_paths": [
+        "git/client.go",
+        "pkg/cmd/pr/shared/find_refs_resolution_test.go",
+        "git/client_test.go"
+      ]
+    },
+    {
+      "query_id": "go-09",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1174,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 2019.55,
+      "returned_paths": [
+        "git/client_test.go",
+        "pkg/cmd/repo/sync/git.go",
+        "pkg/cmd/pr/create/create.go",
+        "internal/skills/discovery/discovery.go"
+      ]
+    },
+    {
+      "query_id": "go-10",
+      "query_type": "adversarial",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.3333333333333333,
+      "tokens_used": 1175,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1843.79,
+      "returned_paths": [
+        "internal/codespaces/ssh.go",
+        "pkg/cmd/auth/shared/gitcredentials/helper_config.go",
+        "git/command.go",
+        "pkg/cmd/completion/completion.go",
+        "pkg/cmd/codespace/ssh.go",
+        "pkg/cmd/root/extension.go",
+        "git/command_test.go",
+        "pkg/cmd/root/alias.go"
+      ]
+    },
+    {
+      "query_id": "ts-01",
+      "query_type": "exact_symbol",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1192,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 13.14,
+      "returned_paths": [
+        "lib/route.js",
+        "test/bundler/webpack/webpack.config.js",
+        "test/schema-serialization.test.js",
+        "test/internals/handle-request.test.js",
+        "test/stream.5.test.js",
+        "lib/four-oh-four.js",
+        "test/reply-code.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-02",
+      "query_type": "exact_symbol",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1180,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.14285714285714285,
+      "latency_ms": 10.58,
+      "returned_paths": [
+        "lib/reply.js",
+        "lib/log-controller.js",
+        "test/handler-timeout.test.js",
+        "test/404s.test.js",
+        "test/helper.js",
+        "test/logger/options.test.js",
+        "types/hooks.d.ts"
+      ]
+    },
+    {
+      "query_id": "ts-03",
+      "query_type": "cross_file",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1143,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 13.42,
+      "returned_paths": [
+        "test/404s.test.js",
+        "test/internals/reply.test.js",
+        "test/content-parser-chunk-memory.test.js",
+        "test/internals/handle-request.test.js",
+        "fastify.js",
+        "test/handler-timeout.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-04",
+      "query_type": "cross_file",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1159,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.25,
+      "latency_ms": 7.53,
+      "returned_paths": [
+        "lib/errors.js",
+        "lib/route.js",
+        "test/internals/validation.test.js",
+        "lib/schemas.js",
+        "lib/request.js",
+        "test/schema-special-usage.test.js",
+        "test/schema-feature.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-05",
+      "query_type": "conceptual",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1193,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 7.58,
+      "returned_paths": [
+        "fastify.js",
+        "lib/route.js",
+        "lib/four-oh-four.js",
+        "test/internals/decorator.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-06",
+      "query_type": "exact_symbol",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1133,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.125,
+      "latency_ms": 11.84,
+      "returned_paths": [
+        "test/types/route.tst.ts",
+        "types/route.d.ts",
+        "lib/route.js",
+        "examples/typescript-server.ts",
+        "test/route.4.test.js",
+        "fastify.js",
+        "test/versioned-routes.test.js",
+        "test/throw.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-07",
+      "query_type": "exact_symbol",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1172,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 16.15,
+      "returned_paths": [
+        "lib/errors.js",
+        "test/validation-error-handling.test.js",
+        "test/versioned-routes.test.js",
+        "test/types/logger.tst.ts",
+        "test/internals/errors.test.js",
+        "test/http-methods/trace.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-08",
+      "query_type": "impact",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1168,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 12.1,
+      "returned_paths": [
+        "lib/validation.js",
+        "test/schema-feature.test.js",
+        "test/internals/validation.test.js",
+        "lib/warnings.js",
+        "test/types/type-provider.tst.ts"
+      ]
+    },
+    {
+      "query_id": "ts-09",
+      "query_type": "exact_symbol",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1198,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 13.3,
+      "returned_paths": [
+        "types/type-provider.d.ts",
+        "test/types/reply.tst.ts",
+        "types/utils.d.ts",
+        "examples/typescript-server.ts"
+      ]
+    },
+    {
+      "query_id": "ts-10",
+      "query_type": "adversarial",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1141,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 10.56,
+      "returned_paths": [
+        "test/hooks-async.test.js",
+        "test/plugin.4.test.js",
+        "test/types/route.tst.ts"
+      ]
+    },
+    {
+      "query_id": "ts-01",
+      "query_type": "exact_symbol",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1192,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 59.76,
+      "returned_paths": [
+        "lib/route.js",
+        "test/bundler/webpack/webpack.config.js",
+        "test/schema-serialization.test.js",
+        "test/internals/handle-request.test.js",
+        "test/stream.5.test.js",
+        "lib/four-oh-four.js",
+        "test/reply-code.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-02",
+      "query_type": "exact_symbol",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1180,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.14285714285714285,
+      "latency_ms": 72.32,
+      "returned_paths": [
+        "lib/reply.js",
+        "lib/log-controller.js",
+        "test/handler-timeout.test.js",
+        "test/404s.test.js",
+        "test/helper.js",
+        "test/logger/options.test.js",
+        "types/hooks.d.ts"
+      ]
+    },
+    {
+      "query_id": "ts-03",
+      "query_type": "cross_file",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1143,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 24.82,
+      "returned_paths": [
+        "test/404s.test.js",
+        "test/internals/reply.test.js",
+        "test/content-parser-chunk-memory.test.js",
+        "test/internals/handle-request.test.js",
+        "fastify.js",
+        "test/handler-timeout.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-04",
+      "query_type": "cross_file",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1159,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.25,
+      "latency_ms": 44.91,
+      "returned_paths": [
+        "lib/errors.js",
+        "lib/route.js",
+        "test/internals/validation.test.js",
+        "lib/schemas.js",
+        "lib/request.js",
+        "test/schema-special-usage.test.js",
+        "test/schema-feature.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-05",
+      "query_type": "conceptual",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1193,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 96.67,
+      "returned_paths": [
+        "fastify.js",
+        "lib/route.js",
+        "lib/four-oh-four.js",
+        "test/internals/decorator.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-06",
+      "query_type": "exact_symbol",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1133,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.125,
+      "latency_ms": 87.77,
+      "returned_paths": [
+        "test/types/route.tst.ts",
+        "types/route.d.ts",
+        "lib/route.js",
+        "examples/typescript-server.ts",
+        "test/route.4.test.js",
+        "fastify.js",
+        "test/versioned-routes.test.js",
+        "test/throw.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-07",
+      "query_type": "exact_symbol",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1172,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 35.04,
+      "returned_paths": [
+        "lib/errors.js",
+        "test/validation-error-handling.test.js",
+        "test/versioned-routes.test.js",
+        "test/types/logger.tst.ts",
+        "test/internals/errors.test.js",
+        "test/http-methods/trace.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-08",
+      "query_type": "impact",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1168,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 22.62,
+      "returned_paths": [
+        "lib/validation.js",
+        "test/schema-feature.test.js",
+        "test/internals/validation.test.js",
+        "lib/warnings.js",
+        "test/types/type-provider.tst.ts"
+      ]
+    },
+    {
+      "query_id": "ts-09",
+      "query_type": "exact_symbol",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1198,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 37.23,
+      "returned_paths": [
+        "types/type-provider.d.ts",
+        "test/types/reply.tst.ts",
+        "types/utils.d.ts",
+        "examples/typescript-server.ts"
+      ]
+    },
+    {
+      "query_id": "ts-10",
+      "query_type": "adversarial",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1141,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 19.9,
+      "returned_paths": [
+        "test/hooks-async.test.js",
+        "test/plugin.4.test.js",
+        "test/types/route.tst.ts"
+      ]
+    },
+    {
+      "query_id": "ts-01",
+      "query_type": "exact_symbol",
+      "baseline": "dense_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1165,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 408.83,
+      "returned_paths": [
+        "test/internals/handle-request.test.js",
+        "lib/hooks.js",
+        "test/route.2.test.js",
+        "test/types/reply.tst.ts"
+      ]
+    },
+    {
+      "query_id": "ts-02",
+      "query_type": "exact_symbol",
+      "baseline": "dense_only",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1128,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 368.23,
+      "returned_paths": [
+        "lib/handle-request.js",
+        "test/schema-special-usage.test.js",
+        "lib/validation.js",
+        "lib/hooks.js",
+        "test/404s.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-03",
+      "query_type": "cross_file",
+      "baseline": "dense_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1191,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 343.94,
+      "returned_paths": [
+        "test/types/hooks.tst.ts",
+        "test/hooks.test.js",
+        "test/stream.2.test.js",
+        "test/logger/log-controller.test.js",
+        "test/hooks-async.test.js",
+        "test/handler-timeout.test.js",
+        "test/handler-context.test.js",
+        "lib/reply.js"
+      ]
+    },
+    {
+      "query_id": "ts-04",
+      "query_type": "cross_file",
+      "baseline": "dense_only",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1164,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 346.77,
+      "returned_paths": [
+        "lib/validation.js",
+        "lib/route.js",
+        "test/schema-feature.test.js",
+        "test/internals/validation.test.js",
+        "lib/request.js"
+      ]
+    },
+    {
+      "query_id": "ts-05",
+      "query_type": "conceptual",
+      "baseline": "dense_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1176,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 341.96,
+      "returned_paths": [
+        "lib/route.js",
+        "fastify.js",
+        "test/hooks.test.js",
+        "test/types/request.tst.ts",
+        "test/router-compile.test.js",
+        "test/router-options.test.js",
+        "lib/request.js"
+      ]
+    },
+    {
+      "query_id": "ts-06",
+      "query_type": "exact_symbol",
+      "baseline": "dense_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1193,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.14285714285714285,
+      "latency_ms": 377.36,
+      "returned_paths": [
+        "test/types/request.tst.ts",
+        "types/route.d.ts",
+        "test/types/route.tst.ts",
+        "lib/route.js"
+      ]
+    },
+    {
+      "query_id": "ts-07",
+      "query_type": "exact_symbol",
+      "baseline": "dense_only",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1192,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 364.32,
+      "returned_paths": [
+        "lib/errors.js",
+        "test/encapsulated-error-handler.test.js",
+        "test/handler-timeout.test.js",
+        "test/internals/initial-config.test.js",
+        "test/hooks.on-ready.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-08",
+      "query_type": "impact",
+      "baseline": "dense_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1200,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 358.95,
+      "returned_paths": [
+        "test/internals/validation.test.js",
+        "lib/validation.js",
+        "test/types/type-provider.tst.ts",
+        "test/schema-validation.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-09",
+      "query_type": "exact_symbol",
+      "baseline": "dense_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1170,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 343.53,
+      "returned_paths": [
+        "test/types/request.tst.ts",
+        "test/types/route.tst.ts",
+        "types/type-provider.d.ts",
+        "types/request.d.ts",
+        "types/logger.d.ts"
+      ]
+    },
+    {
+      "query_id": "ts-10",
+      "query_type": "adversarial",
+      "baseline": "dense_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1103,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 352.47,
+      "returned_paths": [
+        "fastify.js",
+        "lib/route.js",
+        "types/route.d.ts",
+        "test/router-options.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-01",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1144,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 404.16,
+      "returned_paths": [
+        "lib/route.js",
+        "test/hooks-async.test.js",
+        "test/internals/handle-request.test.js",
+        "test/bundler/webpack/webpack.config.js",
+        "lib/hooks.js"
+      ]
+    },
+    {
+      "query_id": "ts-02",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1198,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 376.1,
+      "returned_paths": [
+        "test/schema-special-usage.test.js",
+        "test/handler-timeout.test.js",
+        "test/internals/logger.test.js",
+        "test/validation-error-handling.test.js",
+        "test/logger/log-controller.test.js",
+        "test/server.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-03",
+      "query_type": "cross_file",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1200,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 347.56,
+      "returned_paths": [
+        "test/hooks.test.js",
+        "lib/hooks.js",
+        "test/404s.test.js",
+        "test/hooks-async.test.js",
+        "test/types/hooks.tst.ts",
+        "test/handler-context.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-04",
+      "query_type": "cross_file",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 0.25,
+      "tokens_used": 1153,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 354.02,
+      "returned_paths": [
+        "lib/request.js",
+        "test/internals/validation.test.js",
+        "lib/validation.js",
+        "test/schema-feature.test.js",
+        "lib/route.js"
+      ]
+    },
+    {
+      "query_id": "ts-05",
+      "query_type": "conceptual",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1155,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 375.81,
+      "returned_paths": [
+        "fastify.js",
+        "test/router-compile.test.js",
+        "lib/route.js",
+        "lib/four-oh-four.js",
+        "lib/request.js"
+      ]
+    },
+    {
+      "query_id": "ts-06",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1185,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.125,
+      "latency_ms": 373.34,
+      "returned_paths": [
+        "types/route.d.ts",
+        "test/types/request.tst.ts",
+        "lib/route.js",
+        "test/types/route.tst.ts",
+        "examples/typescript-server.ts",
+        "test/types/reply.tst.ts"
+      ]
+    },
+    {
+      "query_id": "ts-07",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.3333333333333333,
+      "tokens_used": 1195,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 351.54,
+      "returned_paths": [
+        "test/internals/initial-config.test.js",
+        "lib/errors.js",
+        "test/encapsulated-error-handler.test.js",
+        "test/validation-error-handling.test.js",
+        "test/versioned-routes.test.js",
+        "lib/config-validator.js"
+      ]
+    },
+    {
+      "query_id": "ts-08",
+      "query_type": "impact",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1197,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 369.19,
+      "returned_paths": [
+        "test/internals/validation.test.js",
+        "lib/validation.js",
+        "test/types/type-provider.tst.ts",
+        "lib/warnings.js",
+        "test/schema-special-usage.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-09",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1200,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 375.75,
+      "returned_paths": [
+        "types/type-provider.d.ts",
+        "types/request.d.ts",
+        "test/types/request.tst.ts",
+        "types/route.d.ts",
+        "test/types/reply.tst.ts",
+        "types/context.d.ts"
+      ]
+    },
+    {
+      "query_id": "ts-10",
+      "query_type": "adversarial",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1168,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 353.47,
+      "returned_paths": [
+        "test/hooks-async.test.js",
+        "test/types/route.tst.ts",
+        "lib/route.js",
+        "fastify.js"
+      ]
+    },
+    {
+      "query_id": "ts-01",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1134,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1429.5,
+      "returned_paths": [
+        "test/internals/handle-request.test.js",
+        "test/stream.5.test.js",
+        "test/hooks.test.js",
+        "test/route.2.test.js",
+        "lib/hooks.js",
+        "lib/route.js",
+        "test/types/request.tst.ts"
+      ]
+    },
+    {
+      "query_id": "ts-02",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.5,
+      "tokens_used": 1200,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1288.66,
+      "returned_paths": [
+        "test/handler-timeout.test.js",
+        "lib/handle-request.js",
+        "types/hooks.d.ts",
+        "lib/log-controller.js",
+        "test/404s.test.js",
+        "test/helper.js"
+      ]
+    },
+    {
+      "query_id": "ts-03",
+      "query_type": "cross_file",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1190,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1466.8,
+      "returned_paths": [
+        "lib/hooks.js",
+        "test/handler-timeout.test.js",
+        "test/hooks.test.js",
+        "test/stream.2.test.js",
+        "test/stream.1.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-04",
+      "query_type": "cross_file",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 0.125,
+      "tokens_used": 1161,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1415.65,
+      "returned_paths": [
+        "lib/validation.js",
+        "test/internals/validation.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-05",
+      "query_type": "conceptual",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1193,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1588.21,
+      "returned_paths": [
+        "fastify.js",
+        "lib/route.js",
+        "test/router-compile.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-06",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1189,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1676.58,
+      "returned_paths": [
+        "types/route.d.ts",
+        "examples/typescript-server.ts",
+        "test/types/reply.tst.ts"
+      ]
+    },
+    {
+      "query_id": "ts-07",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1176,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1544.58,
+      "returned_paths": [
+        "lib/errors.js",
+        "test/internals/initial-config.test.js",
+        "test/encapsulated-error-handler.test.js",
+        "test/route.7.test.js",
+        "test/handler-timeout.test.js"
+      ]
+    },
+    {
+      "query_id": "ts-08",
+      "query_type": "impact",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 0.25,
+      "tokens_used": 1144,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1568.34,
+      "returned_paths": [
+        "lib/validation.js"
+      ]
+    },
+    {
+      "query_id": "ts-09",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1190,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1630.09,
+      "returned_paths": [
+        "test/types/request.tst.ts",
+        "types/request.d.ts",
+        "types/type-provider.d.ts",
+        "types/route.d.ts",
+        "types/hooks.d.ts",
+        "fastify.d.ts",
+        "types/context.d.ts"
+      ]
+    },
+    {
+      "query_id": "ts-10",
+      "query_type": "adversarial",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1146,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.125,
+      "latency_ms": 1289.66,
+      "returned_paths": [
+        "test/hooks-async.test.js",
+        "test/plugin.4.test.js",
+        "lib/errors.js",
+        "test/types/route.tst.ts"
+      ]
+    },
+    {
+      "query_id": "py-01",
+      "query_type": "exact_symbol",
+      "baseline": "bm25_only",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.2,
+      "tokens_used": 1171,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 5.89,
+      "returned_paths": [
+        "src/itsdangerous/signer.py",
+        "tests/test_itsdangerous/test_signer.py"
+      ]
+    },
+    {
+      "query_id": "py-02",
+      "query_type": "exact_symbol",
+      "baseline": "bm25_only",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.25,
+      "tokens_used": 1196,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 6.25,
+      "returned_paths": [
+        "src/itsdangerous/serializer.py",
+        "src/itsdangerous/signer.py"
+      ]
+    },
+    {
+      "query_id": "py-03",
+      "query_type": "cross_file",
+      "baseline": "bm25_only",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.5,
+      "tokens_used": 1164,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 6.8,
+      "returned_paths": [
+        "tests/test_itsdangerous/test_timed.py",
+        "src/itsdangerous/timed.py"
+      ]
+    },
+    {
+      "query_id": "py-04",
+      "query_type": "cross_file",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1195,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 6.57,
+      "returned_paths": [
+        "src/itsdangerous/serializer.py",
+        "tests/test_itsdangerous/test_serializer.py",
+        "src/itsdangerous/timed.py"
+      ]
+    },
+    {
+      "query_id": "py-05",
+      "query_type": "conceptual",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.5,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.2,
+      "tokens_used": 1147,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.14285714285714285,
+      "latency_ms": 6.32,
+      "returned_paths": [
+        "src/itsdangerous/serializer.py",
+        "src/itsdangerous/exc.py",
+        "src/itsdangerous/timed.py",
+        "src/itsdangerous/encoding.py",
+        "src/itsdangerous/signer.py"
+      ]
+    },
+    {
+      "query_id": "py-06",
+      "query_type": "exact_symbol",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.16666666666666666,
+      "tokens_used": 1144,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.14285714285714285,
+      "latency_ms": 6.73,
+      "returned_paths": [
+        "src/itsdangerous/url_safe.py",
+        "tests/test_itsdangerous/test_url_safe.py",
+        "src/itsdangerous/__init__.py",
+        "src/itsdangerous/encoding.py",
+        "src/itsdangerous/serializer.py"
+      ]
+    },
+    {
+      "query_id": "py-07",
+      "query_type": "conceptual",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1194,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 5.7,
+      "returned_paths": [
+        "src/itsdangerous/timed.py",
+        "src/itsdangerous/exc.py",
+        "src/itsdangerous/url_safe.py",
+        "src/itsdangerous/serializer.py"
+      ]
+    },
+    {
+      "query_id": "py-08",
+      "query_type": "impact",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 0.2,
+      "tokens_used": 1173,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 6.43,
+      "returned_paths": [
+        "src/itsdangerous/timed.py",
+        "tests/test_itsdangerous/test_encoding.py",
+        "src/itsdangerous/signer.py",
+        "src/itsdangerous/encoding.py",
+        "src/itsdangerous/__init__.py",
+        "src/itsdangerous/serializer.py"
+      ]
+    },
+    {
+      "query_id": "py-09",
+      "query_type": "exact_symbol",
+      "baseline": "bm25_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1182,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 6.11,
+      "returned_paths": [
+        "src/itsdangerous/timed.py",
+        "tests/test_itsdangerous/test_timed.py"
+      ]
+    },
+    {
+      "query_id": "py-10",
+      "query_type": "adversarial",
+      "baseline": "bm25_only",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.3333333333333333,
+      "tokens_used": 1094,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 6.41,
+      "returned_paths": [
+        "src/itsdangerous/signer.py",
+        "src/itsdangerous/serializer.py"
+      ]
+    },
+    {
+      "query_id": "py-01",
+      "query_type": "exact_symbol",
+      "baseline": "lexical_graph",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.2,
+      "tokens_used": 1171,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 10.59,
+      "returned_paths": [
+        "src/itsdangerous/signer.py",
+        "tests/test_itsdangerous/test_signer.py"
+      ]
+    },
+    {
+      "query_id": "py-02",
+      "query_type": "exact_symbol",
+      "baseline": "lexical_graph",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.25,
+      "tokens_used": 1196,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 14.56,
+      "returned_paths": [
+        "src/itsdangerous/serializer.py",
+        "src/itsdangerous/signer.py"
+      ]
+    },
+    {
+      "query_id": "py-03",
+      "query_type": "cross_file",
+      "baseline": "lexical_graph",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.5,
+      "tokens_used": 1164,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 13.85,
+      "returned_paths": [
+        "tests/test_itsdangerous/test_timed.py",
+        "src/itsdangerous/timed.py"
+      ]
+    },
+    {
+      "query_id": "py-04",
+      "query_type": "cross_file",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1192,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 13.82,
+      "returned_paths": [
+        "src/itsdangerous/serializer.py",
+        "tests/test_itsdangerous/test_serializer.py",
+        "src/itsdangerous/timed.py"
+      ]
+    },
+    {
+      "query_id": "py-05",
+      "query_type": "conceptual",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 0.2,
+      "tokens_used": 1143,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.14285714285714285,
+      "latency_ms": 14.51,
+      "returned_paths": [
+        "src/itsdangerous/serializer.py",
+        "src/itsdangerous/exc.py",
+        "src/itsdangerous/timed.py",
+        "src/itsdangerous/encoding.py",
+        "src/itsdangerous/__init__.py"
+      ]
+    },
+    {
+      "query_id": "py-06",
+      "query_type": "exact_symbol",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.16666666666666666,
+      "tokens_used": 1144,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.14285714285714285,
+      "latency_ms": 15.5,
+      "returned_paths": [
+        "src/itsdangerous/url_safe.py",
+        "tests/test_itsdangerous/test_url_safe.py",
+        "src/itsdangerous/__init__.py",
+        "src/itsdangerous/encoding.py",
+        "src/itsdangerous/serializer.py"
+      ]
+    },
+    {
+      "query_id": "py-07",
+      "query_type": "conceptual",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1194,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 15.53,
+      "returned_paths": [
+        "src/itsdangerous/timed.py",
+        "src/itsdangerous/exc.py",
+        "src/itsdangerous/url_safe.py",
+        "src/itsdangerous/serializer.py"
+      ]
+    },
+    {
+      "query_id": "py-08",
+      "query_type": "impact",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 0.2,
+      "tokens_used": 1173,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 16.89,
+      "returned_paths": [
+        "src/itsdangerous/timed.py",
+        "tests/test_itsdangerous/test_encoding.py",
+        "src/itsdangerous/signer.py",
+        "src/itsdangerous/encoding.py",
+        "src/itsdangerous/__init__.py",
+        "src/itsdangerous/serializer.py"
+      ]
+    },
+    {
+      "query_id": "py-09",
+      "query_type": "exact_symbol",
+      "baseline": "lexical_graph",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1182,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 12.03,
+      "returned_paths": [
+        "src/itsdangerous/timed.py",
+        "tests/test_itsdangerous/test_timed.py"
+      ]
+    },
+    {
+      "query_id": "py-10",
+      "query_type": "adversarial",
+      "baseline": "lexical_graph",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.3333333333333333,
+      "tokens_used": 1094,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 16.83,
+      "returned_paths": [
+        "src/itsdangerous/signer.py",
+        "src/itsdangerous/serializer.py"
+      ]
+    },
+    {
+      "query_id": "py-01",
+      "query_type": "exact_symbol",
+      "baseline": "slice1_py",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 801,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 9.4,
+      "returned_paths": [
+        "src/itsdangerous/signer.py",
+        "tests/test_itsdangerous/test_signer.py"
+      ]
+    },
+    {
+      "query_id": "py-02",
+      "query_type": "exact_symbol",
+      "baseline": "slice1_py",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.5,
+      "tokens_used": 1186,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 14.09,
+      "returned_paths": [
+        "src/itsdangerous/serializer.py",
+        "src/itsdangerous/signer.py",
+        "tests/test_itsdangerous/test_signer.py"
+      ]
+    },
+    {
+      "query_id": "py-03",
+      "query_type": "cross_file",
+      "baseline": "slice1_py",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1181,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 14.23,
+      "returned_paths": [
+        "src/itsdangerous/timed.py",
+        "tests/test_itsdangerous/test_timed.py",
+        "tests/test_itsdangerous/test_signer.py",
+        "src/itsdangerous/exc.py",
+        "src/itsdangerous/signer.py"
+      ]
+    },
+    {
+      "query_id": "py-04",
+      "query_type": "cross_file",
+      "baseline": "slice1_py",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 991,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 14.4,
+      "returned_paths": [
+        "src/itsdangerous/serializer.py",
+        "tests/test_itsdangerous/test_serializer.py",
+        "tests/test_itsdangerous/test_signer.py",
+        "tests/test_itsdangerous/test_timed.py"
+      ]
+    },
+    {
+      "query_id": "py-05",
+      "query_type": "conceptual",
+      "baseline": "slice1_py",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1045,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 9.42,
+      "returned_paths": [
+        "src/itsdangerous/serializer.py",
+        "src/itsdangerous/encoding.py",
+        "src/itsdangerous/exc.py",
+        "tests/test_itsdangerous/test_serializer.py",
+        "tests/test_itsdangerous/test_encoding.py",
+        "src/itsdangerous/signer.py"
+      ]
+    },
+    {
+      "query_id": "py-06",
+      "query_type": "exact_symbol",
+      "baseline": "slice1_py",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1180,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.1,
+      "latency_ms": 12.83,
+      "returned_paths": [
+        "src/itsdangerous/url_safe.py",
+        "tests/test_itsdangerous/test_url_safe.py",
+        "src/itsdangerous/serializer.py",
+        "tests/test_itsdangerous/test_serializer.py",
+        "src/itsdangerous/_json.py",
+        "src/itsdangerous/__init__.py",
+        "tests/test_itsdangerous/test_timed.py"
+      ]
+    },
+    {
+      "query_id": "py-07",
+      "query_type": "conceptual",
+      "baseline": "slice1_py",
+      "recall_at_5": 0.5,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1193,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 13.17,
+      "returned_paths": [
+        "src/itsdangerous/exc.py",
+        "tests/test_itsdangerous/test_timed.py",
+        "src/itsdangerous/timed.py",
+        "src/itsdangerous/signer.py",
+        "src/itsdangerous/serializer.py"
+      ]
+    },
+    {
+      "query_id": "py-08",
+      "query_type": "impact",
+      "baseline": "slice1_py",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 0.5,
+      "tokens_used": 1091,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 11.7,
+      "returned_paths": [
+        "src/itsdangerous/encoding.py",
+        "tests/test_itsdangerous/test_encoding.py",
+        "src/itsdangerous/signer.py",
+        "src/itsdangerous/timed.py",
+        "src/itsdangerous/__init__.py",
+        "src/itsdangerous/serializer.py"
+      ]
+    },
+    {
+      "query_id": "py-09",
+      "query_type": "exact_symbol",
+      "baseline": "slice1_py",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1194,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.1,
+      "latency_ms": 13.33,
+      "returned_paths": [
+        "src/itsdangerous/timed.py",
+        "src/itsdangerous/exc.py",
+        "tests/test_itsdangerous/test_timed.py"
+      ]
+    },
+    {
+      "query_id": "py-10",
+      "query_type": "adversarial",
+      "baseline": "slice1_py",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1194,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 14.83,
+      "returned_paths": [
+        "src/itsdangerous/signer.py",
+        "tests/test_itsdangerous/test_signer.py",
+        "src/itsdangerous/serializer.py"
+      ]
+    },
+    {
+      "query_id": "py-01",
+      "query_type": "exact_symbol",
+      "baseline": "dense_only",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.2,
+      "tokens_used": 854,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 268.23,
+      "returned_paths": [
+        "src/itsdangerous/signer.py",
+        "tests/test_itsdangerous/test_signer.py",
+        "tests/test_itsdangerous/test_serializer.py"
+      ]
+    },
+    {
+      "query_id": "py-02",
+      "query_type": "exact_symbol",
+      "baseline": "dense_only",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1199,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 227.79,
+      "returned_paths": [
+        "src/itsdangerous/signer.py",
+        "src/itsdangerous/serializer.py",
+        "tests/test_itsdangerous/test_signer.py",
+        "tests/test_itsdangerous/test_serializer.py"
+      ]
+    },
+    {
+      "query_id": "py-03",
+      "query_type": "cross_file",
+      "baseline": "dense_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.1111111111111111,
+      "tokens_used": 1186,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 262.42,
+      "returned_paths": [
+        "src/itsdangerous/timed.py",
+        "tests/test_itsdangerous/test_timed.py"
+      ]
+    },
+    {
+      "query_id": "py-04",
+      "query_type": "cross_file",
+      "baseline": "dense_only",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1180,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 268.27,
+      "returned_paths": [
+        "src/itsdangerous/serializer.py",
+        "tests/test_itsdangerous/test_serializer.py",
+        "src/itsdangerous/timed.py"
+      ]
+    },
+    {
+      "query_id": "py-05",
+      "query_type": "conceptual",
+      "baseline": "dense_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 0.16666666666666666,
+      "tokens_used": 1199,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.16666666666666666,
+      "latency_ms": 278.06,
+      "returned_paths": [
+        "tests/test_itsdangerous/test_encoding.py",
+        "src/itsdangerous/encoding.py",
+        "src/itsdangerous/__init__.py",
+        "src/itsdangerous/timed.py",
+        "src/itsdangerous/url_safe.py",
+        "tests/test_itsdangerous/test_serializer.py"
+      ]
+    },
+    {
+      "query_id": "py-06",
+      "query_type": "exact_symbol",
+      "baseline": "dense_only",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1180,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.2,
+      "latency_ms": 235.57,
+      "returned_paths": [
+        "src/itsdangerous/url_safe.py",
+        "src/itsdangerous/serializer.py",
+        "src/itsdangerous/encoding.py",
+        "src/itsdangerous/_json.py",
+        "src/itsdangerous/__init__.py",
+        "tests/test_itsdangerous/test_encoding.py"
+      ]
+    },
+    {
+      "query_id": "py-07",
+      "query_type": "conceptual",
+      "baseline": "dense_only",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1177,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 225.8,
+      "returned_paths": [
+        "src/itsdangerous/exc.py",
+        "src/itsdangerous/timed.py",
+        "tests/test_itsdangerous/test_timed.py"
+      ]
+    },
+    {
+      "query_id": "py-08",
+      "query_type": "impact",
+      "baseline": "dense_only",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 1.0,
+      "tokens_used": 854,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 244.14,
+      "returned_paths": [
+        "src/itsdangerous/encoding.py",
+        "src/itsdangerous/signer.py",
+        "tests/test_itsdangerous/test_serializer.py",
+        "tests/test_itsdangerous/test_encoding.py",
+        "tests/test_itsdangerous/test_signer.py",
+        "src/itsdangerous/serializer.py",
+        "src/itsdangerous/timed.py"
+      ]
+    },
+    {
+      "query_id": "py-09",
+      "query_type": "exact_symbol",
+      "baseline": "dense_only",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.2,
+      "tokens_used": 1197,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.1111111111111111,
+      "latency_ms": 261.76,
+      "returned_paths": [
+        "src/itsdangerous/exc.py",
+        "src/itsdangerous/timed.py",
+        "tests/test_itsdangerous/test_timed.py"
+      ]
+    },
+    {
+      "query_id": "py-10",
+      "query_type": "adversarial",
+      "baseline": "dense_only",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.0,
+      "mrr_at_10": 0.0,
+      "tokens_used": 1186,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 214.51,
+      "returned_paths": [
+        "src/itsdangerous/signer.py",
+        "tests/test_itsdangerous/test_serializer.py",
+        "src/itsdangerous/serializer.py",
+        "tests/test_itsdangerous/test_signer.py"
+      ]
+    },
+    {
+      "query_id": "py-01",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 805,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 230.53,
+      "returned_paths": [
+        "src/itsdangerous/signer.py",
+        "tests/test_itsdangerous/test_signer.py",
+        "tests/test_itsdangerous/test_serializer.py"
+      ]
+    },
+    {
+      "query_id": "py-02",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.5,
+      "tokens_used": 1178,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 266.75,
+      "returned_paths": [
+        "src/itsdangerous/serializer.py",
+        "src/itsdangerous/signer.py",
+        "tests/test_itsdangerous/test_signer.py"
+      ]
+    },
+    {
+      "query_id": "py-03",
+      "query_type": "cross_file",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1184,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 225.49,
+      "returned_paths": [
+        "src/itsdangerous/timed.py",
+        "tests/test_itsdangerous/test_timed.py",
+        "src/itsdangerous/exc.py"
+      ]
+    },
+    {
+      "query_id": "py-04",
+      "query_type": "cross_file",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1025,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 222.61,
+      "returned_paths": [
+        "src/itsdangerous/serializer.py",
+        "tests/test_itsdangerous/test_serializer.py",
+        "tests/test_itsdangerous/test_signer.py",
+        "tests/test_itsdangerous/test_timed.py",
+        "src/itsdangerous/timed.py"
+      ]
+    },
+    {
+      "query_id": "py-05",
+      "query_type": "conceptual",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 0.3333333333333333,
+      "tokens_used": 1055,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.16666666666666666,
+      "latency_ms": 213.91,
+      "returned_paths": [
+        "src/itsdangerous/encoding.py",
+        "src/itsdangerous/timed.py",
+        "src/itsdangerous/serializer.py",
+        "tests/test_itsdangerous/test_encoding.py",
+        "tests/test_itsdangerous/test_serializer.py",
+        "src/itsdangerous/signer.py"
+      ]
+    },
+    {
+      "query_id": "py-06",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1195,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.1111111111111111,
+      "latency_ms": 259.12,
+      "returned_paths": [
+        "src/itsdangerous/url_safe.py",
+        "src/itsdangerous/serializer.py",
+        "src/itsdangerous/_json.py",
+        "src/itsdangerous/encoding.py",
+        "src/itsdangerous/__init__.py"
+      ]
+    },
+    {
+      "query_id": "py-07",
+      "query_type": "conceptual",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1171,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 296.48,
+      "returned_paths": [
+        "src/itsdangerous/exc.py",
+        "tests/test_itsdangerous/test_timed.py",
+        "src/itsdangerous/timed.py"
+      ]
+    },
+    {
+      "query_id": "py-08",
+      "query_type": "impact",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 0.5,
+      "tokens_used": 1050,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 228.09,
+      "returned_paths": [
+        "src/itsdangerous/encoding.py",
+        "tests/test_itsdangerous/test_encoding.py",
+        "src/itsdangerous/signer.py",
+        "src/itsdangerous/__init__.py"
+      ]
+    },
+    {
+      "query_id": "py-09",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1197,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.1,
+      "latency_ms": 222.59,
+      "returned_paths": [
+        "src/itsdangerous/timed.py",
+        "src/itsdangerous/exc.py",
+        "tests/test_itsdangerous/test_timed.py"
+      ]
+    },
+    {
+      "query_id": "py-10",
+      "query_type": "adversarial",
+      "baseline": "hybrid_rrf",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1184,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 269.07,
+      "returned_paths": [
+        "src/itsdangerous/signer.py",
+        "tests/test_itsdangerous/test_signer.py",
+        "src/itsdangerous/serializer.py",
+        "tests/test_itsdangerous/test_serializer.py"
+      ]
+    },
+    {
+      "query_id": "py-01",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.16666666666666666,
+      "tokens_used": 822,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1197.95,
+      "returned_paths": [
+        "src/itsdangerous/signer.py",
+        "tests/test_itsdangerous/test_signer.py"
+      ]
+    },
+    {
+      "query_id": "py-02",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1190,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1391.69,
+      "returned_paths": [
+        "src/itsdangerous/signer.py",
+        "src/itsdangerous/serializer.py"
+      ]
+    },
+    {
+      "query_id": "py-03",
+      "query_type": "cross_file",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1198,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1058.13,
+      "returned_paths": [
+        "src/itsdangerous/timed.py",
+        "tests/test_itsdangerous/test_timed.py",
+        "src/itsdangerous/signer.py"
+      ]
+    },
+    {
+      "query_id": "py-04",
+      "query_type": "cross_file",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1193,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1228.72,
+      "returned_paths": [
+        "src/itsdangerous/serializer.py",
+        "tests/test_itsdangerous/test_serializer.py"
+      ]
+    },
+    {
+      "query_id": "py-05",
+      "query_type": "conceptual",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.5,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 0.3333333333333333,
+      "tokens_used": 1180,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.4166666666666667,
+      "latency_ms": 1050.98,
+      "returned_paths": [
+        "src/itsdangerous/timed.py",
+        "src/itsdangerous/encoding.py",
+        "tests/test_itsdangerous/test_encoding.py",
+        "src/itsdangerous/signer.py",
+        "src/itsdangerous/url_safe.py"
+      ]
+    },
+    {
+      "query_id": "py-06",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1195,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.1111111111111111,
+      "latency_ms": 1150.07,
+      "returned_paths": [
+        "src/itsdangerous/url_safe.py",
+        "src/itsdangerous/serializer.py",
+        "src/itsdangerous/__init__.py",
+        "src/itsdangerous/encoding.py",
+        "src/itsdangerous/_json.py"
+      ]
+    },
+    {
+      "query_id": "py-07",
+      "query_type": "conceptual",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.5,
+      "tokens_used": 1186,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1116.17,
+      "returned_paths": [
+        "src/itsdangerous/timed.py",
+        "src/itsdangerous/exc.py"
+      ]
+    },
+    {
+      "query_id": "py-08",
+      "query_type": "impact",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 0.0,
+      "recall_at_10": 0.5,
+      "mrr_at_10": 0.14285714285714285,
+      "tokens_used": 1183,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1049.3,
+      "returned_paths": [
+        "src/itsdangerous/timed.py",
+        "src/itsdangerous/signer.py",
+        "src/itsdangerous/serializer.py",
+        "src/itsdangerous/__init__.py",
+        "src/itsdangerous/encoding.py",
+        "tests/test_itsdangerous/test_encoding.py"
+      ]
+    },
+    {
+      "query_id": "py-09",
+      "query_type": "exact_symbol",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.25,
+      "tokens_used": 1198,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.14285714285714285,
+      "latency_ms": 1139.77,
+      "returned_paths": [
+        "src/itsdangerous/timed.py",
+        "src/itsdangerous/exc.py",
+        "tests/test_itsdangerous/test_timed.py"
+      ]
+    },
+    {
+      "query_id": "py-10",
+      "query_type": "adversarial",
+      "baseline": "hybrid_rerank",
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 1.0,
+      "tokens_used": 1196,
+      "evidence_validity": 1.0,
+      "distractor_rate": 0.0,
+      "latency_ms": 1175.7,
+      "returned_paths": [
+        "src/itsdangerous/signer.py",
+        "src/itsdangerous/serializer.py",
+        "tests/test_itsdangerous/test_serializer.py",
+        "tests/test_itsdangerous/test_signer.py"
+      ]
+    }
+  ]
+}
