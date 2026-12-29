@@ -55,7 +55,7 @@ def update_index(
     model_cache_dir: Path | None = None,
     offline: bool = False,
     semantic: bool = False,
-    lsp_binary: str | None = None,
+    lsp_binary: str | Sequence[str] | None = None,
     cache_dir: Path | None = None,
 ) -> IncrementalReport:
     """Re-parse changed files and reverse-edge dependents, matching a full build."""

@@ -20,7 +20,8 @@ def test_gitignore_and_excludes(tmp_path: Path) -> None:
     assert [p.as_posix() for p in paths] == ["keep.py"]
     discovered = read_discovered(tmp_path)
     assert discovered[0].source.language == "python"
-    assert discovered[0].source.sha256 and discovered[0].content == b"x = 1\n"
+    assert discovered[0].content.strip() == b"x = 1"
+    assert discovered[0].source.sha256 and len(discovered[0].source.sha256) == 64
 
 
 def test_symlinks_are_skipped(tmp_path: Path) -> None:

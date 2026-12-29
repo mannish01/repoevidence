@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -40,7 +41,7 @@ def build_index(
     model_cache_dir: Path | None = None,
     offline: bool = False,
     semantic: bool = False,
-    lsp_binary: str | None = None,
+    lsp_binary: str | Sequence[str] | None = None,
 ) -> IndexReport:
     root = root.resolve()
     owns_store = store is None

@@ -10,6 +10,7 @@ import shlex
 import shutil
 import sqlite3
 import subprocess
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
@@ -111,12 +112,12 @@ class LspProvider:
     def __init__(
         self,
         root: Path,
-        binary: str | None = None,
+        binary: str | Sequence[str] | None = None,
         timeout: float = DEFAULT_LSP_TIMEOUT,
         cache_path: Path | None = None,
     ) -> None:
         self.root = root.resolve()
-        self.binary = binary or shutil.which("pyright-langserver")
+        self.binary: str | Sequence[str] | None = binary or shutil.which("pyright-langserver")
         self.timeout = timeout
         self._cache_path = cache_path or self.root / ".repoevidence" / "lsp-cache.sqlite"
         self._cache: LspCache | None = None
@@ -136,7 +137,10 @@ class LspProvider:
         if self.binary is None:
             return False
         try:
-            command = shlex.split(self.binary) if " " in self.binary else [self.binary]
+            if isinstance(self.binary, str):
+                command = shlex.split(self.binary) if " " in self.binary else [self.binary]
+            else:
+                command = list(self.binary)
             self._process = subprocess.Popen(
                 [*command, "--stdio"],
                 stdin=subprocess.PIPE,

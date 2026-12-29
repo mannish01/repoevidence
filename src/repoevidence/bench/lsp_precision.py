@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -31,7 +32,7 @@ def measure_resolved_edge_precision(
     *,
     timeout: float = 2.0,
     limit: int = 60,
-    binary: str | None = None,
+    binary: str | Sequence[str] | None = None,
 ) -> dict[str, Any]:
     """Compare confirmed call edges with pyright definitions at exact callee positions."""
     root = root.resolve()

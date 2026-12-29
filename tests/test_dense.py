@@ -65,9 +65,18 @@ def test_vendored_tiktoken_encoding_works_offline(monkeypatch: pytest.MonkeyPatc
     assert count_tokens("def alpha(): return 1") > 0
 
 
+def test_model_dim_and_dense_search_fallback(tmp_path: Path) -> None:
+    assert dense.model_dim(dense.DEFAULT_MODEL) == 384
+    with pytest.raises(dense.DenseError, match="Unknown embedding model"):
+        dense.model_dim("not-a-real-model")
+    with IndexStore(tmp_path / "empty.sqlite") as store:
+        assert dense.dense_search(store, "query", offline=True) == []
+
+
 def test_vec_store_roundtrip_and_dimension_enforcement(tmp_path: Path) -> None:
     with IndexStore(tmp_path / "index.sqlite") as store:
-        assert store.vec_available is True
+        if not store.vec_available:
+            pytest.skip("sqlite-vec extension unavailable on this platform/build")
         store.configure_dense("test-model", 3)
         assert store.get_meta("embedding_dim") == "3"
         initial = FileIndexData(

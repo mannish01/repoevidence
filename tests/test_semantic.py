@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import sys
 from pathlib import Path
 
 from repoevidence.semantic.provider import LspCache, LspProvider, SyntacticProvider
@@ -66,7 +67,7 @@ def test_semantic_index_emits_only_type_resolved_call_edges(tmp_path: Path) -> N
     )
     script = tmp_path / "fake-lsp.py"
     script.write_text(FAKE_LSP, encoding="utf-8")
-    build_index(tmp_path, semantic=True, lsp_binary=f"python3 {script}")
+    build_index(tmp_path, semantic=True, lsp_binary=[sys.executable, str(script)])
     with IndexStore(index_path(tmp_path)) as store:
         calls = [e for e in store.iter_edges() if e.kind == "calls"]
         assert calls and all(e.provenance == "type_resolved" for e in calls)
@@ -79,7 +80,7 @@ def test_lsp_provider_resolves_and_caches(tmp_path: Path) -> None:
     source = tmp_path / "a.py"
     source.write_text("def alpha():\n    return 1\n", encoding="utf-8")
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
-    with LspProvider(tmp_path, binary=f"python3 {script}") as provider:
+    with LspProvider(tmp_path, binary=[sys.executable, str(script)]) as provider:
         assert provider.status() == "lsp"
         first = provider.definition("a.py", digest, 2, 4)
         assert first and first[0].source == "lsp" and first[0].sha256 == digest

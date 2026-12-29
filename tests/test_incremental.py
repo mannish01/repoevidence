@@ -71,6 +71,16 @@ def test_incremental_add_edit_delete_rename_have_full_parity() -> None:
         assert report.full is False and report.changed_files > 0
 
 
+def test_benchmark_incremental_ratio_on_small_repo(tmp_path: Path) -> None:
+    from repoevidence.bench.incremental import measure_incremental_ratio
+
+    (tmp_path / "a.py").write_text("def alpha():\n    return 1\n", encoding="utf-8")
+    measured = measure_incremental_ratio(tmp_path, (".py",))
+    assert measured["correctness_parity"] == 0
+    assert measured["reprocessed_files"] == 1
+    assert 0 <= measured["incremental_ratio"] <= 1
+
+
 def test_unrelated_edit_reprocesses_only_one_file() -> None:
     report, equal = _parity(
         lambda root: (root / "unrelated.py").write_text(
