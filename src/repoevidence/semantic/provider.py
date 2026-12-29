@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from threading import Thread
 from typing import Any, Protocol
+from urllib.parse import unquote, urlparse
 
 DEFAULT_LSP_TIMEOUT = 2.0
 
@@ -293,7 +294,7 @@ class LspProvider:
             if not isinstance(item, dict):
                 continue
             uri = str(item.get("uri", ""))
-            target = Path(uri.removeprefix("file://")) if uri.startswith("file://") else None
+            target = self._uri_to_path(uri)
             if target is None or not target.is_relative_to(self.root):
                 continue
             raw = target.read_bytes()
@@ -311,6 +312,15 @@ class LspProvider:
                 )
             )
         return tuple(results)
+
+    @staticmethod
+    def _uri_to_path(uri: str) -> Path | None:
+        if not uri.startswith("file://"):
+            return None
+        path = unquote(urlparse(uri).path)
+        if os.name == "nt" and len(path) >= 3 and path[0] == "/" and path[2] == ":":
+            path = path[1:]
+        return Path(path).resolve()
 
     def resolve_target(
         self, relative_path: str, sha256: str, line: int, column: int
