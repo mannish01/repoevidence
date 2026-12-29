@@ -176,7 +176,7 @@ v0.1.0 is done when all are true and measured on the published harness:
 
 1. `repoe index`, `query`, `symbols`, `impact`, `status`, `mcp` work on Python + TypeScript fixture repos with 0 unhandled tracebacks.
 2. 100% of returned evidence spans match current on-disk file hashes (`status --strict` exit 0 on an unchanged freshly indexed repo).
-3. `recall@10 >= 0.80` on exact-symbol and cross-file queries; hybrid + rerank beats BM25-only and lexical+graph baselines on the full gold set.
+3. `recall@10 >= 0.80` on exact-symbol and cross-file queries; hybrid + rerank beats BM25-only and lexical+graph baselines on the full gold set. **v0.1.0 status: not met on the 120 hand-authored natural-language queries** (`dense_only` 0.588, `hybrid_rrf` 0.487; seed subset `hybrid_rrf` 0.750); measured without threshold relaxation in `docs/BENCHMARKS.md` §13. Rerank blending ties recall and improves MRR on the seed suite but is opt-in.
 4. One-file incremental update in `med-ts` takes <= 5% of full re-index wall time.
 5. MCP server passes a real stdio client test; no write/shell tools registered without `--allow-write`.
 6. `SPEC.md`, `ARCHITECTURE.md`, `docs/BENCHMARKS.md` match the code; CI green on Python 3.12–3.14; real v0.1.0 GitHub release with description, topics, and demo GIF.
