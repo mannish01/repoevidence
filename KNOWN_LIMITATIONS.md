@@ -13,7 +13,7 @@ Honest boundaries of the current implementation. Every claim below is measured o
 - `med-ts` combined `exact_symbol + cross_file` recall is 0.786 (target >= 0.80); `conceptual` recall 0.500 (target >= 0.65). Dense + RRF still wins decisively over BM25 on that fixture (0.650 vs 0.000).
 - `large-go` uses `bm25_graph` by default; dense indexing of 18,809 Go chunks takes tens of minutes on CPU and is opt-in (`repoe index --dense`). The benchmark harness records dense skips in `meta.skipped_ablations`.
 - The cross-encoder reranker (`--rerank`, alpha=0.5 score blending) ties `hybrid_rrf` on recall@5/10 (0.9125/0.9187) and improves mrr@10 (0.950 vs 0.923) at +31 mean tokens, but adds a second ~80 MB model; it therefore remains opt-in rather than default.
-- Gold set has 120 queries (40 per fixture): 30 hand-labeled seed queries plus 90 deterministic declaration/call-derived queries (`benchmarks/generate_gold.py`). Generated queries name a symbol in the question, so conceptual/impact recall on the full set is easier than on the hand-labeled subset; `docs/BENCHMARKS.md` reports both the 30-query and 120-query results.
+- **Natural-language retrieval quality:** the 120-query gold set is now 100% hand-authored natural-language questions. On that harder set, `dense_only` recall@10 = 0.588 and `hybrid_rrf` = 0.487 (30 seed queries: `hybrid_rrf` 0.750), below the 0.80/0.65 per-type targets. The 67 MB English `bge-small-en-v1.5` embedding model and keyword BM25 are insufficient for behavior-level questions over unfamiliar code; a code-specific/larger embedding model (outside the v0.1 ~30–80 MB budget) and better query-aware fusion are needed. All numbers are reported unmodified in `docs/BENCHMARKS.md` §13.
 
 ## Scope and operations
 

@@ -16,7 +16,7 @@ Selection rules: MIT/Apache/BSD license, stable build, no generated/vendor code 
 
 ## 2. Gold evidence sets
 
-`benchmarks/gold/<fixture>.jsonl`, 120 items (40 per fixture): 30 original hand-labeled seed queries (10 per fixture) plus 90 deterministic queries generated from pinned declarations and confirmed call edges via `benchmarks/generate_gold.py`, all span-validated by `repoe bench --validate-gold`. Generated queries name a symbol in the question, so their conceptual/impact results are easier than the purely natural-language seed queries; both subsets are reported together without cherry-picking.
+`benchmarks/gold/<fixture>.jsonl`, 120 items (40 per fixture), **all hand-authored in natural language** against the pinned commits: 30 original seed queries plus 90 curated behavior/design questions (`benchmarks/apply_hand_authored.py` installs them). Every `required_spans` path and line range is validated by `repoe bench --validate-gold`. Earlier intermediate results on 90 mechanically declaration-named generated queries are retained in `benchmarks/results/ablations-s4.json` and section 12 for comparison; they are **not** the final gate.
 
 ```json
 {
@@ -181,7 +181,9 @@ Per fixture (`recall@10`, `hybrid_rrf` / `bm25_graph` vs `bm25_only`): `small-py
 
 - `med-ts` index: 305 files, 1665 symbols, 527 edges, 5607 chunks; `exact_symbol` 0.800, `cross_file` 0.750 (combined 0.786, just below the 0.80 gate).
 - `large-go` index: 1199 files, 10797 symbols, 4587 edges, 18809 chunks; full build ~47 s on CPU.
-## 12. Final v0.1.0 120-query harness
+## 12. Intermediate 120-query harness (declaration-named generated queries)
+
+Retained for comparison only; superseded by section 13, which uses 100% hand-authored natural-language queries.
 
 `benchmarks/results/v0.1.0-120q.json` — all 120 gold queries, 1200-token budget, 12-span cap, exact `tiktoken o200k_base` counts (embedder instances cached per process; 164 s full suite):
 
@@ -197,6 +199,23 @@ Per fixture (`recall@10`, `hybrid_rrf` / `bm25_graph` vs `bm25_only`): `small-py
 Per-type on `hybrid_rrf`: `exact_symbol` 0.970, `cross_file` 0.917, `conceptual` 0.923, `impact` 0.812, `adversarial` 0.500. On `med-ts`, `exact_symbol` 0.941 and `cross_file` 0.917 (combined 0.928 ≥ 0.80), `conceptual` 0.917 ≥ 0.65 — the Slice 4 per-type gate is now met. On `large-go` (`bm25_graph`), `exact_symbol` 0.840 and `cross_file` 0.667 (combined 0.806 ≥ 0.80).
 
 **Reranker update:** replacing RRF scores with cross-encoder scores regressed `exact_symbol` recall (0.970 → 0.848). Blending with `alpha=0.5` (half candidate score, half normalized cross-encoder score, `REPOEVIDENCE_RERANK_ALPHA`) restores recall@5 (0.9125) and recall@10 (0.919) to parity with `hybrid_rrf` while improving mrr@10 from 0.923 to 0.950 at +31 mean tokens. Because it adds a second ONNX model (~80 MB) and token cost without a recall gain, it remains opt-in behind `--rerank` rather than enabled by default.
+
+## 13. Final v0.1.0 120-query hand-authored harness
+
+`benchmarks/results/v0.1.0-120q.json` — 120 hand-authored natural-language queries, 1200-token budget, 12-span cap, exact `tiktoken o200k_base` counts, enriched dense chunks (file path + in-range symbol names prepended to embedded text only; returned evidence remains verbatim), cached ONNX embedders:
+
+| Profile | n | recall@10 (95% CI) | mrr@10 | mean tokens | evidence validity |
+|---|---|---|---|---|---|
+| `bm25_only` | 120 | 0.254 [0.179, 0.333] | 0.114 | 1163 | 1.000 |
+| `lexical_graph` | 120 | 0.250 [0.175, 0.329] | 0.114 | 1168 | 1.000 |
+| `slice1_py` (`bm25_graph`, all 3 fixtures) | 120 | 0.287 [0.208, 0.367] | 0.232 | 1077 | 1.000 |
+| `dense_only` (`small-py` + `med-ts`) | 80 | 0.588 [0.481, 0.688] | 0.414 | 1145 | 1.000 |
+| `hybrid_rrf` (`small-py` + `med-ts`) | 80 | 0.487 [0.381, 0.594] | 0.317 | 1045 | 1.000 |
+| `hybrid_rerank` (`small-py` + `med-ts`, alpha=0.5) | 80 | 0.475 [0.369, 0.588] | 0.324 | 1132 | 1.000 |
+
+Per-type (`dense_only` / `hybrid_rrf`): `exact_symbol` 0.740 / 0.520, `cross_file` 0.417 / 0.417, `conceptual` 0.318 / 0.545, `impact` 0.500 / 0.333, `adversarial` 0.000 / 0.250.
+
+**Honest gate status:** on natural-language questions, the small 67 MB English ONNX model plus BM25 does **not** meet the >= 0.80 `exact_symbol + cross_file` or >= 0.65 `conceptual` thresholds. Weighted RRF (dense 2×) and reranker blending were tested and did not close the gap; these results are reported unmodified rather than relaxing thresholds or reverting to symbol-named queries. On the 30 hand-labeled seed queries (where questions name symbols more often), `hybrid_rrf` recall@10 = 0.750. Closing the natural-language gap requires a code-specific/larger embedding model and expanded query-aware reranking, beyond the v0.1 model budget — see `KNOWN_LIMITATIONS.md`.
 
 - **LSP precision — two modes:** `repoe bench --lsp-precision <indexed-repo>` compares confirmed `calls` edges on `small-py` with `pyright-langserver` definitions at the exact tree-sitter callee identifier position.
   - Default syntactic index (`repoe index`): 0.5593 agreement (33/59). Conservative — ambiguous targets become observations — but not type-aware, so the >= 0.95 target does **not** apply to this mode.

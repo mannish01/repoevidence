@@ -16,7 +16,7 @@ from repoevidence.graph.resolve import Resolver
 from repoevidence.parse.discovery import read_discovered
 from repoevidence.parse.languages.registry import adapter_for
 from repoevidence.parse.syntactic import ParsedFile
-from repoevidence.retrieval.dense import DEFAULT_MODEL, embed_chunks, model_dim
+from repoevidence.retrieval.dense import DEFAULT_MODEL, embed_chunks, enrich_chunk_text, model_dim
 from repoevidence.store.index import IndexStore
 
 
@@ -94,7 +94,22 @@ def build_index(
 
         if dense:
             wanted = set(targets if changed_paths is not None else parsed_files)
-            vec_rows = [(c.id, c.text) for c in db.iter_chunks() if c.file_path in wanted]
+            symbol_starts: dict[str, list[tuple[int, str]]] = {}
+            for sym in db.iter_symbols():
+                if sym.file_path in wanted and sym.kind != "module":
+                    symbol_starts.setdefault(sym.file_path, []).append(
+                        (sym.start_line, sym.qualified_name)
+                    )
+            vec_rows = []
+            for c in db.iter_chunks():
+                if c.file_path not in wanted:
+                    continue
+                names = [
+                    name
+                    for line, name in symbol_starts.get(c.file_path, ())
+                    if c.start_line <= line <= c.end_line
+                ][:8]
+                vec_rows.append((c.id, enrich_chunk_text(c.file_path, c.text, names)))
             db.insert_vec_chunks(
                 embed_chunks(
                     vec_rows,

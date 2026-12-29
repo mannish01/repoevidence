@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from collections.abc import Sequence
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -141,6 +142,14 @@ def embed_texts(
                 f"index is configured for {expected}"
             )
     return vectors
+
+
+def enrich_chunk_text(path: str, text: str, symbol_names: Sequence[str]) -> str:
+    """Add file/symbol context to the embedded text only; evidence stays verbatim."""
+    header = f"# file: {path}\n"
+    if symbol_names:
+        header += "# symbols: " + ", ".join(dict.fromkeys(symbol_names)) + "\n"
+    return header + text[:1800]
 
 
 def embed_chunks(

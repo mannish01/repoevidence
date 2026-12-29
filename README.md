@@ -14,7 +14,7 @@ Local-first, evidence-backed repository intelligence for developers and AI codin
 - **Opt-in LSP resolution** (`repoe index --semantic`, Python + `pyright-langserver`): hash-keyed SQLite cache, 2 s timeout, clean fallback; 1.0000 call-edge precision vs pyright vs 0.5593 for default syntactic mode (see `KNOWN_LIMITATIONS.md`).
 - **CLI + read-only MCP stdio server** (`index`, `query`, `symbols`, `status`, `impact`, `review`, `watch`, `model`, `export-graph`, `bench`, `mcp`).
 
-Measured on the 120-query gold set (`benchmarks/results/v0.1.0-120q.json`, 1200-token budget): `bm25_only` recall@10 = 0.333 → `hybrid_rrf` = 0.919 (mrr 0.923, 1094 mean tokens, evidence validity 1.000) on Python + TS fixtures; `bm25_graph` across all 3 fixtures = 0.858. Every number is reproducible with `repoe bench --suite full` (164 s with cached embeddings).
+Measured on the 120 hand-authored natural-language gold queries (`benchmarks/results/v0.1.0-120q.json`, 1200-token budget): `bm25_only` recall@10 = 0.254, `bm25_graph` = 0.287, `dense_only` = 0.588, `hybrid_rrf` = 0.487 (evidence validity 1.000). On the 30 hand-labeled seed queries, `hybrid_rrf` = 0.750 (mrr 0.733). Natural-language code retrieval remains an open quality gap with the 67 MB English model — see `docs/BENCHMARKS.md` §13 and `KNOWN_LIMITATIONS.md`. Every number is reproducible with `repoe bench --suite full`.
 
 ## Setup
 

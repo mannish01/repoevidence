@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-import select
+import queue
 import shlex
 import shutil
 import sqlite3
@@ -13,6 +13,7 @@ import subprocess
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
+from threading import Thread
 from typing import Any, Protocol
 
 DEFAULT_LSP_TIMEOUT = 2.0
@@ -123,6 +124,8 @@ class LspProvider:
         self._cache: LspCache | None = None
         self._process: subprocess.Popen[bytes] | None = None
         self._request_id = 0
+        self._chunks: queue.Queue[bytes | None] = queue.Queue()
+        self._buffer = bytearray()
 
     @property
     def cache(self) -> LspCache:
@@ -148,6 +151,7 @@ class LspProvider:
                 stderr=subprocess.DEVNULL,
                 cwd=str(self.root),
             )
+            self._start_reader()
             self._request(
                 "initialize",
                 {"processId": None, "rootUri": self.root.as_uri(), "capabilities": {}},
@@ -168,6 +172,12 @@ class LspProvider:
             except (OSError, subprocess.TimeoutExpired):
                 self._process.kill()
             self._process = None
+        self._buffer.clear()
+        while not self._chunks.empty():
+            try:
+                self._chunks.get_nowait()
+            except queue.Empty:
+                break
 
     def _send(self, payload: dict[str, Any]) -> None:
         assert self._process is not None and self._process.stdin is not None
@@ -175,21 +185,37 @@ class LspProvider:
         self._process.stdin.write(f"Content-Length: {len(body)}\r\n\r\n".encode("ascii") + body)
         self._process.stdin.flush()
 
-    def _read_exact(self, count: int) -> bytes:
+    def _start_reader(self) -> None:
         assert self._process is not None and self._process.stdout is not None
         fd = self._process.stdout.fileno()
-        chunks: list[bytes] = []
-        remaining = count
-        while remaining > 0:
-            ready, _, _ = select.select([fd], [], [], self.timeout)
-            if not ready:
-                raise TimeoutError("LSP response timed out")
-            chunk = os.read(fd, remaining)
-            if not chunk:
+        chunks = self._chunks
+
+        def read_loop() -> None:
+            try:
+                while True:
+                    data = os.read(fd, 4096)
+                    if not data:
+                        break
+                    chunks.put(data)
+            except OSError:
+                pass
+            finally:
+                chunks.put(None)
+
+        Thread(target=read_loop, daemon=True).start()
+
+    def _read_exact(self, count: int) -> bytes:
+        while len(self._buffer) < count:
+            try:
+                chunk = self._chunks.get(timeout=self.timeout)
+            except queue.Empty as exc:
+                raise TimeoutError("LSP response timed out") from exc
+            if chunk is None:
                 raise RuntimeError("LSP process closed stdout")
-            chunks.append(chunk)
-            remaining -= len(chunk)
-        return b"".join(chunks)
+            self._buffer.extend(chunk)
+        result = bytes(self._buffer[:count])
+        del self._buffer[:count]
+        return result
 
     def _receive(self) -> dict[str, Any]:
         headers: dict[str, str] = {}
