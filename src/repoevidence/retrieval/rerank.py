@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -64,15 +65,26 @@ def rerank_candidates(
     model: str = DEFAULT_RERANK_MODEL,
     cache_dir: Path | None = None,
     offline: bool = False,
+    alpha: float | None = None,
 ) -> list[ScoredChunk]:
-    """Rerank the top `limit` candidates locally; keep tail candidates unchanged."""
+    """Blend cross-encoder scores with candidate scores; keep tail candidates below head."""
+    if alpha is None:
+        alpha = float(os.environ.get("REPOEVIDENCE_RERANK_ALPHA", "0.5"))
     if not candidates:
         return []
     head, tail = candidates[:limit], candidates[limit:]
     encoder = load_reranker(model=model, cache_dir=cache_dir, offline=offline)
-    scores = list(encoder.rerank(query, [c.text for c in head]))
+    scores = [float(s) for s in encoder.rerank(query, [c.text for c in head])]
     if len(scores) != len(head):
         raise DenseError("Reranker returned a mismatched number of scores")
+
+    def normalize(values: list[float]) -> list[float]:
+        lo, hi = min(values), max(values)
+        span = hi - lo
+        return [(v - lo) / span if span > 1e-9 else 0.0 for v in values]
+
+    base = normalize([c.score for c in head])
+    cross = normalize(scores)
     reranked = [
         ScoredChunk(
             path=c.path,
@@ -80,10 +92,23 @@ def rerank_candidates(
             end_line=c.end_line,
             sha256=c.sha256,
             text=c.text,
-            score=float(score),
+            score=alpha * b + (1.0 - alpha) * x,
             reason=c.reason + "+rerank",
         )
-        for c, score in zip(head, scores, strict=True)
+        for c, b, x in zip(head, base, cross, strict=True)
     ]
     reranked.sort(key=lambda c: (-c.score, c.path, c.start_line, c.end_line))
-    return reranked + tail
+    tail_floor = min(c.score for c in reranked) - 1e-6
+    adjusted_tail = [
+        ScoredChunk(
+            path=c.path,
+            start_line=c.start_line,
+            end_line=c.end_line,
+            sha256=c.sha256,
+            text=c.text,
+            score=min(c.score, tail_floor),
+            reason=c.reason,
+        )
+        for c in tail
+    ]
+    return reranked + adjusted_tail

@@ -12,7 +12,7 @@ Honest boundaries of the current implementation. Every claim below is measured o
 
 - `med-ts` combined `exact_symbol + cross_file` recall is 0.786 (target >= 0.80); `conceptual` recall 0.500 (target >= 0.65). Dense + RRF still wins decisively over BM25 on that fixture (0.650 vs 0.000).
 - `large-go` uses `bm25_graph` by default; dense indexing of 18,809 Go chunks takes tens of minutes on CPU and is opt-in (`repoe index --dense`). The benchmark harness records dense skips in `meta.skipped_ablations`.
-- The cross-encoder reranker (`--rerank`) **lost** to `hybrid_rrf` on the full ablation (0.675 vs 0.775 recall@10, mrr 0.441 vs 0.742) and is opt-in only.
+- The cross-encoder reranker (`--rerank`, alpha=0.5 score blending) ties `hybrid_rrf` on recall@5/10 (0.9125/0.9187) and improves mrr@10 (0.950 vs 0.923) at +31 mean tokens, but adds a second ~80 MB model; it therefore remains opt-in rather than default.
 - Gold set has 120 queries (40 per fixture): 30 hand-labeled seed queries plus 90 deterministic declaration/call-derived queries (`benchmarks/generate_gold.py`). Generated queries name a symbol in the question, so conceptual/impact recall on the full set is easier than on the hand-labeled subset; `docs/BENCHMARKS.md` reports both the 30-query and 120-query results.
 
 ## Scope and operations

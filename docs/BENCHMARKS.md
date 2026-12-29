@@ -192,9 +192,11 @@ Per fixture (`recall@10`, `hybrid_rrf` / `bm25_graph` vs `bm25_only`): `small-py
 | `slice1_py` (`bm25_graph`, all 3 fixtures) | 120 | 0.858 [0.796, 0.908] | 0.868 | 1014 | 1.000 |
 | `dense_only` (`small-py` + `med-ts`) | 80 | 0.750 [0.656, 0.831] | 0.606 | 1023 | 1.000 |
 | `hybrid_rrf` (`small-py` + `med-ts`) | 80 | 0.919 [0.869, 0.963] | 0.923 | 1094 | 1.000 |
-| `hybrid_rerank` (`small-py` + `med-ts`) | 80 | 0.819 [0.744, 0.888] | 0.702 | 1130 | 1.000 |
+| `hybrid_rerank` (`small-py` + `med-ts`, alpha=0.5) | 80 | 0.919 [0.869, 0.963] | 0.950 | 1125 | 1.000 |
 
-Per-type on `hybrid_rrf`: `exact_symbol` 0.970, `cross_file` 0.917, `conceptual` 0.923, `impact` 0.812, `adversarial` 0.500. On `med-ts`, `exact_symbol` 0.941 and `cross_file` 0.917 (combined 0.928 ≥ 0.80), `conceptual` 0.917 ≥ 0.65 — the Slice 4 per-type gate is now met. On `large-go` (`bm25_graph`), `exact_symbol` 0.840 and `cross_file` 0.667 (combined 0.806 ≥ 0.80). Reranking still loses to `hybrid_rrf` and remains opt-in.
+Per-type on `hybrid_rrf`: `exact_symbol` 0.970, `cross_file` 0.917, `conceptual` 0.923, `impact` 0.812, `adversarial` 0.500. On `med-ts`, `exact_symbol` 0.941 and `cross_file` 0.917 (combined 0.928 ≥ 0.80), `conceptual` 0.917 ≥ 0.65 — the Slice 4 per-type gate is now met. On `large-go` (`bm25_graph`), `exact_symbol` 0.840 and `cross_file` 0.667 (combined 0.806 ≥ 0.80).
+
+**Reranker update:** replacing RRF scores with cross-encoder scores regressed `exact_symbol` recall (0.970 → 0.848). Blending with `alpha=0.5` (half candidate score, half normalized cross-encoder score, `REPOEVIDENCE_RERANK_ALPHA`) restores recall@5 (0.9125) and recall@10 (0.919) to parity with `hybrid_rrf` while improving mrr@10 from 0.923 to 0.950 at +31 mean tokens. Because it adds a second ONNX model (~80 MB) and token cost without a recall gain, it remains opt-in behind `--rerank` rather than enabled by default.
 
 - **LSP precision — two modes:** `repoe bench --lsp-precision <indexed-repo>` compares confirmed `calls` edges on `small-py` with `pyright-langserver` definitions at the exact tree-sitter callee identifier position.
   - Default syntactic index (`repoe index`): 0.5593 agreement (33/59). Conservative — ambiguous targets become observations — but not type-aware, so the >= 0.95 target does **not** apply to this mode.
